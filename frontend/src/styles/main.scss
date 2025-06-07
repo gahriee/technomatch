@@ -1,7 +1,148 @@
-@font-face {
+@import "../sass/app.scss";
+
+// Core theme variables
+:root {
+  // Base colors for light mode
+  --bg-darker: #f2f2f7;
+  --bg-dark: #fafafa;
+  --bg: #f3f4f6; 
+  --bg-light: #ffffff;
+  --text: #0a101c;
+  --text-color: #0a101c;
+  --text-light: #111827;
+  --text-light-rgb: 17, 24, 39;
+  --text-muted: #4b5563;
+  --secondary-text: #6b7280;
+  --secondary-bg: #fff;
+  --card-bg: #ffffff;
+  --border-color: #e2e8f0;
+  --bg-hover: rgba(0, 0, 0, 0.05);
   
+  // Header specific
+  --header-bg: #ffffff;
+  --header-text: #000103;
+  
+  // Primary color and variants
+  --primary-color: #e53e3e;
+  --primary-color-rgb: 229, 62, 62;
+  --primary-dark: #c53030;
+  --primary-light-color: #fed7d7;
+  
+  // Secondary color
+  --secondary-color: #b83280;
+  --secondary-color-rgb: 184, 50, 128;
+  --secondary-dark: #97266d;
+
+  // Shadows
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+  
+  // Border radius
+  --border-radius-xs: 4px;
+  --border-radius-sm: 6px;
+  --border-radius: 8px;
+  --border-radius-lg: 12px;
+  --border-radius-full: 9999px;
+  
+  // Fonts
+  --font-sans: "Satoshi", "Verdana", sans-serif;
+  
+  // Z-index scale
+  --z-0: 0;
+  --z-10: 10;
+  --z-20: 20;
+  --z-30: 30;
+  --z-40: 40;
+  --z-50: 50;
+  
+  // Transition speeds
+  --transition-fast: 0.15s;
+  --transition-normal: 0.3s;
+  --transition-slow: 0.5s;
 }
 
+// Dark mode variables
+.dark {
+  // Base colors - deeper, richer darks with better contrast
+  --bg-darker: #0a0d14;
+  --bg-dark: #121827;
+  --bg: #1a202c;
+  --bg-light: #2d3748;
+  --text: #f8fafc;
+  --text-color: #f3f4f6;
+  --text-light: #f3f4f6;
+  --text-light-rgb: 243, 244, 246;
+  --text-muted: #e2e8f0;
+  --secondary-text: #cbd5e1;
+  --secondary-bg: #171e2e;
+  --card-bg: #1e293b;
+  --border-color: #3e4c63;
+  --bg-hover: rgba(255, 255, 255, 0.07);
+  
+  // Header specific - deeper colors
+  --header-bg: #0f172a;
+  --header-text: #f9fafb;
+  
+  // Primary color and variants - brighter for better contrast
+  --primary-color: #f56565;
+  --primary-color-rgb: 245, 101, 101;
+  --primary-dark: #e53e3e;
+  --primary-light-color: rgba(245, 101, 101, 0.2);
+  
+  // Secondary color
+  --secondary-color: #d53f8c;
+  --secondary-color-rgb: 213, 63, 140;
+  --secondary-dark: #b83280;
+  
+  // Shadows with better visibility in dark mode
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.4), 0 1px 2px rgba(255, 255, 255, 0.03);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.5), 0 1px 3px rgba(255, 255, 255, 0.03);
+  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.6), 0 4px 6px rgba(255, 255, 255, 0.03);
+}
+
+// System preference support
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    // Base colors - deeper, richer darks with better contrast
+    --bg-darker: #0a0d14;
+    --bg-dark: #121827;
+    --bg: #1a202c;
+    --bg-light: #2d3748;
+    --text: #f8fafc;
+    --text-color: #f3f4f6;
+    --text-light: #f3f4f6;
+    --text-light-rgb: 243, 244, 246;
+    --text-muted: #e2e8f0;
+    --secondary-text: #cbd5e1;
+    --secondary-bg: #171e2e;
+    --card-bg: #1e293b;
+    --border-color: #3e4c63;
+    --bg-hover: rgba(255, 255, 255, 0.07);
+    
+    // Header specific - deeper colors
+    --header-bg: #0f172a;
+    --header-text: #f9fafb;
+    
+    // Primary color and variants - brighter for better contrast
+    --primary-color: #f56565;
+    --primary-color-rgb: 245, 101, 101;
+    --primary-dark: #e53e3e;
+    --primary-light-color: rgba(245, 101, 101, 0.2);
+    
+    // Secondary color
+    --secondary-color: #d53f8c;
+    --secondary-color-rgb: 213, 63, 140;
+    --secondary-dark: #b83280;
+    
+    // Shadows with better visibility in dark mode
+    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.4), 0 1px 2px rgba(255, 255, 255, 0.03);
+    --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.5), 0 1px 3px rgba(255, 255, 255, 0.03);
+    --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.6), 0 4px 6px rgba(255, 255, 255, 0.03);
+  }
+}
+
+// Base styles
 * {
   margin: 0;
   padding: 0;
@@ -10,12 +151,33 @@
 
 body {
   margin: 0;
-  font-family: "Satoshi", "Verdana", sans-serif;
+  font-family: var(--font-sans);
   background-color: var(--bg);
+  color: var(--text);
+  transition: background-color var(--transition-normal) ease, 
+              color var(--transition-normal) ease;
 }
 
 main {
   color: var(--text);
   background-color: var(--bg);
   margin: 0 auto;
+}
+
+// Add styles for focus states that show well in both light and dark mode
+:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+// Add a class for elements that should have theme transitions
+.theme-transition {
+  transition: background-color var(--transition-normal) ease,
+              color var(--transition-normal) ease,
+              border-color var(--transition-normal) ease,
+              box-shadow var(--transition-normal) ease;
+}
+
+@font-face {
+  
 }
