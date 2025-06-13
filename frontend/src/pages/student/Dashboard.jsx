@@ -1,10 +1,7 @@
-import React from 'react';
+import React from "react";
 
 const StudentDashboard = () => {
-  return (
-    <div>
-    </div>
-  );
+  return <div>Student Dashboard</div>;
 };
 
-export default StudentDashboard; 
+export default StudentDashboard;

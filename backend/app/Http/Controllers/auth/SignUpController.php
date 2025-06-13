@@ -44,6 +44,7 @@ $user->email = $request->email;
         $user->password = Hash::make($request->password);
         $user->registration_progress = 'information';
         $user->save();
+        
         User::create([
             'email' => $request->email,
             'password' => Hash::make($request->password),

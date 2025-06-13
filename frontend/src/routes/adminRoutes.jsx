@@ -1,6 +1,6 @@
-import React from 'react';
-import Dashboard from '../pages/admin/Dashboard';
+import React from "react";
+import { Dashboard } from "../pages/admin";
 
 export const adminRoutes = [
-  { path: '/dashboard', element: <Dashboard /> },
-]; 
+  { path: "/admin-dashboard", element: <Dashboard /> },
+];

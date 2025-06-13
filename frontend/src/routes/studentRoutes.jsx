@@ -1,7 +1,7 @@
 // src/routes/studentRoutes.jsx
-import React from 'react';
-import Dashboard from '../pages/student/Dashboard';
+import React from "react";
+import { Dashboard } from "../pages/student";
 
 export const studentRoutes = [
-  { path: '/dashboard', element: <Dashboard /> },
-]; 
+  { path: "/student-dashboard", element: <Dashboard /> },
+];
