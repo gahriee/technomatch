@@ -10,12 +10,19 @@ return new class extends Migration
      * Run the migrations.
      */
     public function up(): void
-    {
-        Schema::create('room_problems', function (Blueprint $table) {
-            $table->id();
-            $table->timestamps();
-        });
-    }
+{
+    Schema::create('room_problems', function (Blueprint $table) {
+        $table->id();
+        $table->foreignId('room_id')->constrained('rooms')->onDelete('cascade');
+        $table->foreignId('problem_id')->constrained('problems')->onDelete('cascade');
+        $table->integer('points');
+        $table->timestamps();
+        $table->softDeletes();
+
+        $table->index('room_id');
+        $table->unique(['room_id', 'problem_id']);
+    });
+}
 
     /**
      * Reverse the migrations.

@@ -1,0 +1,351 @@
+@use "../../styles/theme.scss" as *;
+
+// --- Animations ---
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes glowPulse {
+
+    0%,
+    100% {
+        opacity: 0.4;
+        transform: scale(0.8);
+    }
+
+    50% {
+        opacity: 0.6;
+        transform: scale(1);
+    }
+}
+
+// --- Layout ---
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    position: relative;
+    z-index: 2;
+}
+
+.sectionTitle {
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    text-align: center;
+    margin-bottom: 3rem;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.2;
+    opacity: 0;
+
+    span {
+        color: var(--primary-color);
+        position: relative;
+        display: inline-block;
+
+        &::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--primary-color);
+            border-radius: 2px;
+            opacity: 0.6;
+        }
+    }
+
+    &.animateIn {
+        animation: fadeInUp 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    }
+}
+
+.sectionDecoration {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+
+    .glowOrb {
+        position: absolute;
+        width: clamp(200px, 40vw, 500px);
+        height: clamp(200px, 40vw, 500px);
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(var(--primary-color-rgb), 0.15), transparent 70%);
+        filter: blur(40px);
+        animation: glowPulse 8s ease-in-out infinite;
+    }
+}
+
+.testimonials {
+    padding: 6rem 0;
+    background: var(--secondary-bg);
+    position: relative;
+    width: 100%;
+
+    .testimonialsSlider {
+        position: relative;
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 2rem 0;
+        opacity: 0;
+
+        &.visible {
+            animation: fadeInUp 0.8s forwards 0.2s;
+        }
+    }
+
+    .testimonialsContainer {
+        position: relative;
+        min-height: 350px; // Default desktop height
+        transition: min-height 0.3s ease;
+    }
+
+    .testimonial {
+        position: absolute;
+        width: 100%;
+        top: 0;
+        left: 0;
+        opacity: 0;
+        transform: translateX(30px);
+        transition: all 0.5s ease;
+        pointer-events: none;
+
+        &.activeTestimonial {
+            opacity: 1;
+            transform: translateX(0);
+            pointer-events: all;
+            z-index: 5;
+        }
+
+        .testimonialContent {
+            background: var(--bg);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+
+            .quoteIcon {
+                font-size: 2rem;
+                color: var(--primary-color);
+                margin-bottom: 1rem;
+                opacity: 0.3;
+            }
+
+            .testimonialText {
+                font-size: 1.1rem;
+                font-style: italic;
+                margin-bottom: 2rem;
+                color: var(--primary-text);
+                line-height: 1.6;
+                max-width: 90%; // Keeps text from hitting edges
+            }
+
+            .ratingContainer {
+                color: #f59e0b;
+                font-size: 1.2rem;
+            }
+        }
+
+        .testimonialAuthor {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 2rem;
+            gap: 1rem;
+
+            .authorAvatar {
+                width: 50px;
+                height: 50px;
+                background: var(--primary-color);
+                color: #fff;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-weight: bold;
+                font-size: 1.2rem;
+                flex-shrink: 0;
+            }
+
+            .authorInfo {
+                text-align: left;
+
+                h4 {
+                    margin: 0;
+                    color: var(--primary-text);
+                    font-size: 1.1rem;
+                }
+
+                p {
+                    margin: 0;
+                    font-size: 0.85rem;
+                    color: var(--secondary-text);
+                }
+            }
+        }
+    }
+
+    .testimonialControls {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 1.5rem;
+        margin-top: 2rem;
+
+        .controlButton {
+            background: none;
+            border: 1px solid var(--border);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            color: var(--primary-text);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            z-index: 10; // Ensure clickable over decorations
+
+            &:hover {
+                background: var(--primary-color);
+                border-color: var(--primary-color);
+                color: #fff;
+            }
+        }
+
+        .testimonialIndicators {
+            display: flex;
+            gap: 0.5rem;
+
+            .indicator {
+                width: 10px;
+                height: 10px;
+                border-radius: 50%;
+                background: var(--border);
+                border: none;
+                cursor: pointer;
+                transition: all 0.3s ease;
+
+                &.activeIndicator {
+                    background: var(--primary-color);
+                    transform: scale(1.2);
+                }
+            }
+        }
+    }
+
+    // --- Tailwind Breakpoints for Responsiveness ---
+
+    // LG (max-width: 1024px)
+    @media (max-width: 1024px) {
+        .container {
+            padding: 0 2rem;
+        }
+
+        .testimonialsSlider {
+            max-width: 700px;
+        }
+    }
+
+    // MD (max-width: 768px)
+    @media (max-width: 768px) {
+        padding: 4rem 0;
+
+        .testimonialsSlider {
+            padding: 1rem 0;
+        }
+
+        .testimonialsContainer {
+            min-height: 420px; // Adjusted for tablet text wrapping
+        }
+
+        .testimonial {
+            .testimonialContent {
+                padding: 2rem 1.5rem;
+
+                .testimonialText {
+                    font-size: 1rem;
+                    margin-bottom: 1.5rem;
+                }
+            }
+        }
+    }
+
+    // SM (max-width: 640px)
+    @media (max-width: 640px) {
+        padding: 3rem 0;
+
+        .testimonialsContainer {
+            min-height: 480px; // Increased for mobile stacking
+        }
+
+        .testimonial {
+            .testimonialContent {
+                padding: 1.5rem;
+
+                .quoteIcon {
+                    font-size: 1.5rem;
+                    margin-bottom: 0.8rem;
+                }
+
+                .testimonialText {
+                    font-size: 0.95rem;
+                    line-height: 1.5;
+                    max-width: 100%;
+                }
+            }
+
+            .testimonialAuthor {
+                margin-top: 1.5rem;
+                flex-direction: column; // Stack avatar and text
+                text-align: center;
+                gap: 0.5rem;
+
+                .authorAvatar {
+                    width: 45px;
+                    height: 45px;
+                    font-size: 1rem;
+                    margin-bottom: 0.5rem;
+                }
+
+                .authorInfo {
+                    text-align: center; // Center text when stacked
+
+                    h4 {
+                        font-size: 1rem;
+                    }
+
+                    p {
+                        font-size: 0.8rem;
+                    }
+                }
+            }
+        }
+
+        .testimonialControls {
+            gap: 1rem;
+            margin-top: 1rem;
+
+            .controlButton {
+                width: 36px;
+                height: 36px;
+            }
+        }
+    }
+}

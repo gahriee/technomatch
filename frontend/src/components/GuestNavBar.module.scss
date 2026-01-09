@@ -1,0 +1,373 @@
+@use '../styles/theme.scss' as *;
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 80px;
+  z-index: 1000;
+  transition: all 0.3s ease;
+  background-color: var(--secondary-bg);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  opacity: 0;
+  transform: translateY(-10px);
+
+  &.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  &.navbar-sticky {
+    height: 70px;
+    background-color: var(--secondary-bg);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+    .navbar-logo {
+      transform: scale(0.9);
+    }
+  }
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  z-index: 1002; // Ensure logo stays above mobile menu background if needed
+}
+
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  transition: transform 0.2s ease;
+}
+
+.logoWrapper {
+  opacity: 0;
+  transform: translateX(-10px);
+  transition: all 0.4s ease;
+
+  &.logoVisible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.logoText {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--primary-text);
+}
+
+.logoAccent {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--primary-color);
+  margin-left: 4px;
+  opacity: 0;
+  transform: translateX(-5px);
+  transition: all 0.6s ease;
+
+  &.accentVisible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.navbar-toggle {
+  display: none; // Hidden on large screens
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  z-index: 1001;
+  padding: 10px;
+  outline: none;
+}
+
+.hamburger {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 24px;
+  height: 18px;
+}
+
+.bar {
+  width: 100%;
+  height: 2px;
+  background-color: var(--primary-text);
+  transition: all 0.3s ease;
+  transform-origin: left center;
+
+  &.active {
+    &:nth-child(1) {
+      transform: rotate(45deg);
+    }
+
+    &:nth-child(2) {
+      opacity: 0;
+    }
+
+    &:nth-child(3) {
+      transform: rotate(-45deg);
+    }
+  }
+}
+
+.navbar-menu {
+  display: flex;
+  align-items: center;
+}
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.navbar-item {
+  margin: 0 0.8rem;
+  opacity: 0;
+  display: flex;
+  align-items: center;
+
+  &.animateIn {
+    animation: fadeInDown 0.5s forwards;
+  }
+}
+
+.navbar-link {
+  display: inline-block;
+  color: var(--secondary-text);
+  text-decoration: none;
+  padding: 0.7rem 1rem;
+  font-weight: 500;
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+  transition: all 0.2s ease;
+  position: relative;
+  text-transform: uppercase;
+  white-space: nowrap;
+
+  &::before {
+    content: attr(data-text);
+    display: block;
+    font-weight: 600;
+    height: 0;
+    color: transparent;
+    overflow: hidden;
+    visibility: hidden;
+  }
+
+  &:hover {
+    color: var(--primary-color);
+  }
+
+  &.navbar-link-active {
+    color: var(--primary-color);
+    font-weight: 600;
+
+    &:after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 1rem;
+      right: 1rem;
+      height: 2px;
+      background-color: var(--primary-color);
+      animation: scaleIn 0.3s forwards;
+      transform-origin: center;
+    }
+  }
+}
+
+.themeToggleWrapper {
+  display: flex;
+  align-items: center;
+}
+
+// Sign In Button Style
+.navButton {
+  padding: 0.75rem 1.2rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  min-width: 100px;
+  text-transform: uppercase;
+  text-decoration: none;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+}
+
+// --- Mobile Menu Styles ---
+.navbar-menu-mobile {
+  display: none;
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background-color: var(--secondary-bg);
+  padding: 6rem 2rem 2rem;
+  z-index: 999;
+  transition: transform 0.4s ease-in-out, opacity 0.4s ease-in-out, visibility 0.4s ease-in-out;
+  overflow-y: auto;
+
+  &.menuOpen {
+    transform: translateX(0);
+    opacity: 1;
+    visibility: visible;
+  }
+
+  &.menuClosed {
+    transform: translateX(100%);
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .navbar-links {
+    flex-direction: column;
+    width: 100%;
+    align-items: center;
+    text-align: center;
+  }
+
+  .navbar-link {
+    font-size: 1.2rem;
+    padding: 1rem 0;
+    width: 100%;
+    display: block;
+    text-align: center;
+  }
+
+  .navbar-item {
+    width: 100%;
+    opacity: 0;
+    justify-content: center;
+    margin: 0.5rem 0;
+  }
+
+  .menuItem {
+    animation: fadeInRight 0.4s forwards;
+  }
+
+  .themeToggleWrapper {
+    width: 100%;
+  }
+  // Mobile button adjustments
+  a, button {
+    width: 100%;
+    padding: 1rem;
+    margin-top: 1rem;
+    font-size: 1.1rem;
+    color: var(--secondary-text);
+    font-weight: 600;
+  }
+}
+
+// --- Tailwind Breakpoint Mapping ---
+
+// LG (max-width: 1024px)
+// Switch to mobile menu here to avoid crowding links
+@media (max-width: 1024px) {
+  .navbar-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .navbar-menu-desktop {
+    display: none;
+  }
+
+  .navbar-menu-mobile {
+    display: block;
+  }
+
+  .navbar {
+    height: 70px;
+  }
+
+  .container {
+    padding: 0 1.5rem;
+  }
+}
+
+// MD (max-width: 768px)
+@media (max-width: 768px) {
+
+  .logoText,
+  .logoAccent {
+    font-size: 1.4rem;
+  }
+}
+
+// SM (max-width: 640px)
+@media (max-width: 640px) {
+  .container {
+    padding: 0 1rem;
+  }
+
+  .logoText,
+  .logoAccent {
+    font-size: 1.3rem;
+  }
+
+  .navbar-menu-mobile {
+    padding-top: 5rem; // Less top padding on small screens
+
+    .navbar-link {
+      font-size: 1.1rem;
+      padding: 0.8rem 0;
+    }
+  }
+}
+
+// --- Animations ---
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInRight {
+  from {
+    opacity: 0;
+    transform: translateX(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}

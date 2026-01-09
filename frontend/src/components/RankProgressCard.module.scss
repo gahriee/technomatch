@@ -1,0 +1,16 @@
+@use "../styles/theme.scss" as *;
+
+.rankSection { background-color: var(--secondary-bg); border-radius: 1rem; padding: 1.75rem; border: 1px solid rgba(0,0,0,0.08); box-shadow: 0 10px 24px rgba(0,0,0,0.08); }
+.header { margin-bottom: 1rem; h2 { margin:0; font-weight:800; color: var(--text); font-size: 1.1rem; } }
+.rankHeader { display:flex; flex-direction: column; align-items:center; gap: 12px; margin-bottom: 14px; text-align: center; }
+.rankIconCircle { width: 120px; height: 120px; border-radius: 50%; display:flex; align-items:center; justify-content:center; background: radial-gradient( circle at 30% 30%, rgba(var(--primary-color-rgb), .18), rgba(var(--primary-color-rgb), .08) ); color: var(--primary-color); box-shadow: 0 12px 30px rgba(var(--primary-color-rgb), .20), inset 0 0 0 4px rgba(var(--primary-color-rgb), .25);
+  img { width: 76px; height: 76px; object-fit: contain; }
+  svg { font-size: 56px; }
+}
+.rankText { display:flex; flex-direction: column; align-items:center; }
+.rankTier { font-weight: 900; color: var(--text); font-size: 1.125rem; letter-spacing: .3px; }
+.rankRating { font-size: 0.95rem; color: var(--secondary-text); font-weight: 600; }
+.progressBar { height: 8px; background: var(--primary-bg); border-radius: 6px; overflow: hidden; }
+.progressFill { height: 100%; background: var(--primary-gradient); }
+.rankScale { display:flex; justify-content: space-between; font-size: 12px; color: var(--secondary-text); margin-top: 6px; }
+

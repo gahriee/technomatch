@@ -4,5 +4,5 @@ import Home from "../pages/Home";
 
 export const guestRoutes = [
   // Guest routes go here
-  { path: "/", element: <Home /> },
+  { path: "/home", element: <Home /> },
 ];

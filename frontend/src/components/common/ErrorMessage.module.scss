@@ -1,0 +1,81 @@
+@use "../../styles/theme.scss" as *;
+
+.errorContainer {
+  display: flex;
+  align-items: flex-start;
+  background-color: var(--error-bg);
+  border: 1px solid var(--error-color);
+  border-radius: 8px;
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+  width: 100%;
+  
+  &.compact {
+    padding: 0.75rem;
+    margin-bottom: 1rem;
+    
+    .errorText, .errorList {
+      font-size: 0.85rem;
+    }
+  }
+}
+
+.errorIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  background-color: var(--error-color);
+  color: white;
+  border-radius: 50%;
+  font-weight: bold;
+  margin-right: 0.75rem;
+  font-size: 0.75rem;
+}
+
+.errorText {
+  color: var(--error-text);
+  margin: 0;
+  flex: 1;
+}
+
+.errorList {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+  flex: 1;
+  color: var(--error-text);
+}
+
+.errorItem {
+  margin-bottom: 0.5rem;
+  
+  &:last-child {
+    margin-bottom: 0;
+  }
+  
+  &::before {
+    content: "•";
+    margin-right: 0.5rem;
+    color: var(--error-color);
+  }
+}
+
+@media (max-width: 576px) {
+  .errorContainer {
+    padding: 0.75rem;
+    
+    .errorIcon {
+      width: 18px;
+      height: 18px;
+      min-width: 18px;
+      font-size: 0.7rem;
+    }
+    
+    .errorText, .errorList {
+      font-size: 0.85rem;
+    }
+  }
+} 

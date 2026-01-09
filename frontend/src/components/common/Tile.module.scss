@@ -1,0 +1,425 @@
+@use "../../styles/theme.scss" as *;
+
+.tile {
+  position: relative;
+  background: var(--secondary-bg);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.04);
+  height: 100%;
+  width: 100%;
+  min-width: 200px;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  --tile-accent-color: var(--primary-color);
+  
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    border-color: var(--tile-accent-color);
+  }
+  
+  &.featured {
+    border: 2px solid var(--tile-accent-color);
+    box-shadow: 0 8px 32px rgba(var(--tile-accent-color-rgb), 0.2);
+    
+    &:before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 0;
+      height: 0;
+      border-style: solid;
+      border-width: 0 50px 50px 0;
+      border-color: transparent var(--tile-accent-color) transparent transparent;
+      z-index: 1;
+    }
+  }
+}
+
+.featuredBadge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+  color: white;
+  font-size: 18px;
+  display: flex;
+}
+
+.header {
+  position: relative;
+  padding: 20px 20px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  
+  .rank {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    font-size: 14px;
+    font-weight: 800;
+    color: #ffffff;
+    background: linear-gradient(135deg, var(--tile-accent-color) 0%, rgba(var(--tile-accent-color-rgb), 0.8) 100%);
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(var(--tile-accent-color-rgb), 0.3);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    z-index: 2;
+  }
+}
+
+.iconContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 20px;
+  min-height: 100px;
+  background: linear-gradient(135deg, rgba(var(--tile-accent-color-rgb), 0.05) 0%, rgba(var(--tile-accent-color-rgb), 0.02) 100%);
+  position: relative;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent 0%, var(--tile-accent-color) 50%, transparent 100%);
+    border-radius: 1px;
+  }
+  
+  .imageContainer {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid rgba(var(--tile-accent-color-rgb), 0.2);
+    box-shadow: 0 8px 24px rgba(var(--tile-accent-color-rgb), 0.15);
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+  }
+  
+  .image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  
+  .icon {
+    font-size: 64px;
+    color: var(--tile-accent-color);
+    filter: drop-shadow(0 4px 8px rgba(var(--tile-accent-color-rgb), 0.2));
+  }
+}
+
+.content {
+  padding: 16px 20px 20px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 8px;
+  text-align: center;
+  margin-top: 0;
+  letter-spacing: -0.02em;
+}
+
+.description {
+  font-size: 14px;
+  color: var(--secondary-text);
+  margin-bottom: 16px;
+  text-align: center;
+  margin-top: 0;
+  line-height: 1.5;
+}
+
+.stats {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+  margin-top: auto;
+  
+  .statItem {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    
+    .statValue {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--tile-accent-color);
+      line-height: 1;
+    }
+    
+    .statLabel {
+      font-size: 12px;
+      color: var(--secondary-text);
+      margin-top: 4px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+  }
+}
+
+.badges {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  margin-top: 16px;
+  justify-content: center;
+  
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    background: var(--badge-bg, linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(248, 249, 250, 0.9) 100%));
+    color: var(--badge-color, #495057);
+    border: 1px solid var(--badge-border, rgba(0, 0, 0, 0.08));
+    backdrop-filter: blur(10px);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    
+    svg {
+      font-size: 12px;
+    }
+    
+    &.primary {
+      background: var(--primary-outline);
+      color: var(--primary-color);
+      border-color: var(--primary-color);
+    }
+    
+    &.success {
+      background: var(--success-outline);
+      color: var(--success-color);
+      border-color: var(--success-color);
+    }
+    
+    &.warning {
+      background: var(--warning-outline);
+      color: var(--warning-color);
+      border-color: var(--warning-color);
+    }
+    
+    &.error {
+      background: var(--error-outline);
+      color: var(--error-color);
+      border-color: var(--error-color);
+    }
+    
+    &.info {
+      background: var(--info-outline);
+      color: var(--info-color);
+      border-color: var(--info-color);
+    }
+  }
+}
+
+.buttonContainer {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  padding: 20px;
+  border-top: 1px solid var(--border);
+  margin-top: auto;
+  background: var(--tertiary-bg);
+  
+  button {
+    flex: 1;
+    border-radius: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-size: 12px;
+    padding: 12px 16px;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+    
+    &:active {
+      transform: translateY(0);
+    }
+  }
+}
+
+.actions {
+  display: flex;
+  justify-content: space-around;
+  padding: 8px 16px 16px;
+  border-top: 1px solid var(--border);
+  margin-top: auto;
+  
+  .actionButton {
+    background: transparent;
+    border: none;
+    color: var(--secondary-text);
+    font-size: 18px;
+    padding: 8px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    &:hover {
+      color: var(--tile-accent-color);
+      background-color: var(--bg-light);
+    }
+    
+    &:active {
+      transform: scale(0.95);
+    }
+    
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+}
+
+// Variants
+.variant-primary {
+  --tile-accent-color: var(--primary-color);
+}
+
+.variant-success {
+  --tile-accent-color: var(--success-color);
+}
+
+.variant-warning {
+  --tile-accent-color: var(--warning-color);
+}
+
+.variant-error {
+  --tile-accent-color: var(--error-color);
+}
+
+.variant-info {
+  --tile-accent-color: var(--info-color);
+}
+
+.variant-default {
+  --tile-accent-color: var(--neutral-color);
+}
+
+// Sizes
+.size-sm {
+  min-width: 300px;
+  max-width: 350px;
+  
+  .title {
+    font-size: 18px;
+  }
+  
+  .description {
+    font-size: 13px;
+  }
+  
+  .iconContainer {
+    min-height: 80px;
+    padding: 20px;
+    
+    .icon {
+      font-size: 48px !important;
+    }
+    
+    .imageContainer {
+      width: 60px;
+      height: 60px;
+    }
+  }
+  
+  .rank {
+    width: 28px;
+    height: 28px;
+    font-size: 12px;
+  }
+  
+  .stats .statValue {
+    font-size: 20px;
+  }
+}
+
+.size-lg {
+  min-width: 500px;
+  max-width: 600px;
+  
+  .title {
+    font-size: 24px;
+  }
+  
+  .description {
+    font-size: 16px;
+  }
+  
+  .iconContainer {
+    min-height: 120px;
+    padding: 28px;
+    
+    .icon {
+      font-size: 80px !important;
+    }
+    
+    .imageContainer {
+      width: 88px;
+      height: 88px;
+    }
+  }
+  
+  .rank {
+    width: 36px;
+    height: 36px;
+    font-size: 16px;
+  }
+  
+  .stats .statValue {
+    font-size: 28px;
+  }
+}
+
+// Responsive styles
+@media (max-width: 768px) {
+  .tile {
+    min-width: 100%;
+    max-width: 100%;
+  }
+  
+  .size-sm {
+    min-width: 100%;
+    max-width: 100%;
+  }
+  
+  .size-lg {
+    min-width: 100%;
+    max-width: 100%;
+  }
+}

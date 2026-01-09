@@ -1,0 +1,270 @@
+@import "../../styles/theme.scss";
+
+:local {
+  .roomContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px;
+    background: var(--primary-bg);
+  }
+
+  .roomHeader {
+    text-align: center;
+    margin-bottom: 40px;
+    
+    h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+  }
+
+  .battleground {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 60px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+  }
+
+  .playerCard {
+    flex: 1;
+    min-width: 300px;
+    max-width: 400px;
+  }
+
+  .player {
+    background: var(--secondary-bg);
+    border-radius: 16px;
+    padding: 30px;
+    text-align: center;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    border: 2px solid var(--border);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+    }
+
+    &.ready {
+      border-color: var(--success-color);
+      box-shadow: 0 8px 32px rgba(var(--success-color-rgb), 0.2);
+      
+      &::before {
+        background: linear-gradient(90deg, var(--success-color), var(--success-color));
+      }
+    }
+
+    &.empty {
+      border: 2px dashed var(--border);
+      background: var(--tertiary-bg);
+    }
+  }
+
+  .playerContent {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .playerAvatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid var(--primary-color);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .avatarPlaceholder {
+    width: 100%;
+    height: 100%;
+    background: var(--primary-color);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    font-weight: 600;
+  }
+
+  h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text);
+    margin: 0;
+  }
+
+  .playerRating {
+    margin: 8px 0;
+  }
+
+  .playerRank {
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: rgba(var(--primary-color-rgb), 0.1);
+    color: var(--primary-color);
+  }
+
+  .playerPoints {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    margin: 16px 0;
+  }
+
+  .pointsValue {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--primary-color);
+  }
+
+  .pointsLabel {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--secondary-text);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .matchStatus {
+    margin-top: 16px;
+  }
+
+  .finished {
+    color: var(--success-color);
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .inProgress {
+    color: var(--warning-color);
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .emptyPlayerContent {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 40px 20px;
+  }
+
+  .emptyAvatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: var(--tertiary-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--secondary-text);
+    font-size: 2rem;
+    border: 2px dashed var(--border);
+  }
+
+  .pulsingAvatar {
+    animation: pulse 2s infinite;
+  }
+
+  .waitingText {
+    color: var(--secondary-text);
+    font-size: 1rem;
+    font-weight: 500;
+  }
+
+  .versus {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 100px;
+  }
+
+  .roomActions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+    max-width: 600px;
+  }
+
+  .matchOngoingMessage {
+    text-align: center;
+    padding: 30px;
+    background: var(--secondary-bg);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+
+    h3 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--text);
+      margin: 0 0 12px 0;
+    }
+
+    p {
+      color: var(--secondary-text);
+      margin: 0;
+      font-size: 1rem;
+    }
+  }
+
+  @keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; }
+  }
+
+  @media (max-width: 768px) {
+    .battleground {
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    .versus {
+      transform: rotate(90deg);
+      font-size: 1.5rem;
+    }
+
+    .playerCard {
+      min-width: 280px;
+    }
+  }
+}

@@ -1,0 +1,130 @@
+@use "../styles/theme.scss" as *;
+
+.leaderboardCard {
+  display: flex;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  background-color: var(--secondary-bg);
+  border-radius: 0.5rem;
+  margin-bottom: 0.5rem;
+  transition: var(--transition);
+  border: 1px solid transparent;
+
+  &:hover { 
+    transform: translateY(-2px); 
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); 
+  }
+
+  &.top1 {
+    background: linear-gradient(to right, rgba(255, 215, 0, 0.1), var(--secondary-bg));
+    border: 1px solid #FFD700;
+    box-shadow: 0 4px 12px rgba(255, 215, 0, 0.2);
+    .rank { color: #FFD700; }
+    .medalContainer { background-color: #FFD700; color: white; svg { color: white; } }
+  }
+
+  &.top2 {
+    background: linear-gradient(to right, rgba(192, 192, 192, 0.1), var(--secondary-bg));
+    border: 1px solid #C0C0C0;
+    .rank { color: #C0C0C0; }
+    .medalContainer { background-color: #C0C0C0; color: white; svg { color: white; } }
+  }
+
+  &.top3 {
+    background: linear-gradient(to right, rgba(205, 127, 50, 0.1), var(--secondary-bg));
+    border: 1px solid #CD7F32;
+    .rank { color: #CD7F32; }
+    .medalContainer { background-color: #CD7F32; color: white; svg { color: white; } }
+  }
+
+  .rank {
+    width: 2rem; 
+    text-align: center; 
+    font-weight: 700; 
+    font-size: 1.125rem; 
+    color: var(--primary-text);
+    
+    span { 
+      display: inline-block; 
+    }
+    
+    .medalContainer { 
+      width: 2rem; 
+      height: 2rem; 
+      border-radius: 50%; 
+      display: flex; 
+      align-items: center; 
+      justify-content: center; 
+      
+      .medalIcon { 
+        font-size: 1.25rem; 
+      }
+    }
+  }
+
+  .playerInfo { 
+    display: flex; 
+    align-items: center; 
+    flex: 1; 
+    margin-left: 1rem; 
+    
+    .avatar { 
+      width: 2.5rem; 
+      height: 2.5rem; 
+      border-radius: 50%; 
+      object-fit: cover; 
+      display: block;
+      margin: 0 auto;
+      border: 2px solid var(--border);
+    }
+
+    .avatarFallback {
+      width: 2.5rem;
+      height: 2.5rem;
+      font-size: 2rem;
+      color: var(--primary-color);
+      display: block;
+      margin: 0 auto;
+    }
+    
+    .details { 
+      margin-left: 0.75rem; 
+      
+      .name { 
+        font-weight: 600; 
+        font-size: 1rem; 
+        color: var(--primary-text); 
+      }
+      
+      .rankTitle { 
+        font-size: 0.75rem; 
+        font-weight: 500; 
+        margin-top: 0.125rem; 
+      }
+    }
+  }
+
+  .stats { 
+    display: flex; 
+    flex-direction: column; 
+    align-items: flex-end; 
+    margin-left: auto; 
+    
+    .rating { 
+      font-weight: 700; 
+      font-size: 1.125rem; 
+      color: var(--primary-color); 
+    }
+    
+    .statRow { 
+      display: flex; 
+      gap: 0.75rem; 
+      margin-top: 0.125rem; 
+      
+      .winRate, .matches { 
+        font-size: 0.75rem; 
+        color: var(--tertiary-text); 
+      }
+    }
+  }
+} 

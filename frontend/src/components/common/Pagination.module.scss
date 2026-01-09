@@ -1,0 +1,54 @@
+@use "../../styles/theme.scss" as *;
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  
+  .paginationButton {
+    background-color: var(--secondary-bg);
+    border: 1px solid var(--border);
+    border-radius: 0.25rem;
+    width: 2rem;
+    height: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: var(--transition);
+    color: var(--primary-text);
+    
+    &:hover:not(:disabled) {
+      background-color: var(--primary-light);
+      border-color: var(--primary-color);
+      color: var(--primary-color);
+    }
+    
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    
+    svg {
+      font-size: 0.875rem;
+    }
+  }
+  
+  .paginationInfo {
+    margin: 0 1rem;
+    font-size: 0.875rem;
+    color: var(--tertiary-text);
+  }
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .pagination {
+    .paginationInfo {
+      font-size: 0.75rem;
+    }
+  }
+}

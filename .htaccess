@@ -1,0 +1,65 @@
+# Root .htaccess for Hostinger deployment
+# This file handles routing between frontend and backend
+
+RewriteEngine On
+
+# API routes - redirect to backend
+RewriteCond %{REQUEST_URI} ^/api/(.*)$
+RewriteRule ^api/(.*)$ /backend/public/index.php [L,QSA,E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+# Admin routes - redirect to backend
+RewriteCond %{REQUEST_URI} ^/admin/(.*)$
+RewriteRule ^admin/(.*)$ /backend/public/index.php [L,QSA]
+
+# Professor routes - redirect to backend
+RewriteCond %{REQUEST_URI} ^/professor/(.*)$
+RewriteRule ^professor/(.*)$ /backend/public/index.php [L,QSA]
+
+# Student routes - redirect to backend
+RewriteCond %{REQUEST_URI} ^/student/(.*)$
+RewriteRule ^student/(.*)$ /backend/public/index.php [L,QSA]
+
+# Web routes - redirect to backend
+RewriteCond %{REQUEST_URI} ^/web/(.*)$
+RewriteRule ^web/(.*)$ /backend/public/index.php [L,QSA]
+
+# Static assets from backend (storage, build assets)
+RewriteCond %{REQUEST_URI} ^/(storage|build)/(.*)$
+RewriteRule ^(storage|build)/(.*)$ /backend/public/$1/$2 [L]
+
+# Redirect root to /home
+RewriteRule ^$ /home [R=301,L]
+
+# Frontend static assets - handle assets directory
+RewriteRule ^assets/(.*)$ /frontend/dist/assets/$1 [L]
+
+# Handle vite.svg specifically
+RewriteRule ^vite\.svg$ /frontend/dist/vite.svg [L]
+
+# Handle other static files with explicit conditions
+RewriteCond %{REQUEST_URI} \.(css|js|png|jpg|jpeg|gif|ico|svg|woff|woff2|ttf|eot|map)$
+RewriteRule ^(.*)$ /frontend/dist/$1 [L]
+
+# All other requests go to frontend
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ /frontend/dist/index.html [L]
+
+# Security headers
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options nosniff
+    Header always set X-Frame-Options DENY
+    Header always set X-XSS-Protection "1; mode=block"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# CORS for API requests
+<IfModule mod_headers.c>
+    Header always set Access-Control-Allow-Origin "*"
+    Header always set Access-Control-Allow-Methods "GET, POST, PUT, DELETE, OPTIONS"
+    Header always set Access-Control-Allow-Headers "Content-Type, Authorization, X-Requested-With, X-CSRF-TOKEN"
+</IfModule>
+
+# Handle preflight requests
+RewriteCond %{REQUEST_METHOD} OPTIONS
+RewriteRule ^(.*)$ $1 [R=200,L]

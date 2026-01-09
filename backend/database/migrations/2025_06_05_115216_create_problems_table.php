@@ -13,7 +13,19 @@ return new class extends Migration
     {
         Schema::create('problems', function (Blueprint $table) {
             $table->id();
+            $table->string('title');
+            $table->string('description');
+            $table->enum('difficulty', ['easy', 'medium', 'hard']);
+            $table->json('constraints');
+            $table->json('tags');
+            $table->enum('status', ['active', 'archived']);
             $table->timestamps();
+            $table->softDeletes();
+
+            $table->unique('title');
+            $table->index('title');
+            $table->index('status');
+            $table->index('difficulty');
         });
     }
 

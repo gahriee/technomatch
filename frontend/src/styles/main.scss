@@ -1,5 +1,60 @@
+@use 'theme.scss' as *;
+
+
 @font-face {
-  
+  font-family: "Mokoto";
+  src: url('../assets/fonts/Mokoto.ttf') format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Satoshi";
+  src: url('../assets/fonts/Satoshi.ttf') format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Satoshi";
+  src: url('../assets/fonts/Satoshi-Medium.ttf') format("truetype");
+  font-weight: medium;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Satoshi";
+  src: url('../assets/fonts/Satoshi-Bold.ttf') format("truetype");
+  font-weight: bold;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Verdana";
+  src: url('../assets/fonts/Verdana.ttf') format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Verdana";
+  src: url('../assets/fonts/Verdana-Bold.ttf') format("truetype");
+  font-weight: bold;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Roboto";
+  src: url('../assets/fonts/Roboto.ttf') format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Tomorrow";
+  src: url('../assets/fonts/Tomorrow.ttf') format("truetype");
+  font-weight: normal;
+  font-style: normal;
 }
 
 * {
@@ -11,11 +66,7 @@
 body {
   margin: 0;
   font-family: "Satoshi", "Verdana", sans-serif;
-  background-color: var(--bg);
-}
-
-main {
-  color: var(--text);
-  background-color: var(--bg);
-  margin: 0 auto;
+  background-color: var(--primary-bg);
+  color: var(--primary-text);
+  transition: background-color 0.3s ease-in-out, color 0.3s ease-in-out;
 }

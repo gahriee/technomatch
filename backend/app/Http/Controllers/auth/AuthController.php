@@ -1,27 +1,17 @@
 <?php
 
-namespace App\Http\Controllers\API;
+namespace App\Http\Controllers\auth;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Models\User;
-use App\Http\Resources\UserResource;
-use Illuminate\Support\Facades\Log;
 
 class AuthController extends Controller
 {
-    /**
-     * Handle user login and return token and role.
-     *
-     * @param Request $request
-     * @return \Illuminate\Http\JsonResponse
-     */
     public function login(Request $request)
     {
-        $credentials = $request->only('email', 'password');
-
-        if (!Auth::attempt($credentials)) {
+        if (!Auth::attempt($request->only('email', 'password'))) {
             return response()->json([
                 'status' => 'error',
                 'message' => 'Invalid credentials'
@@ -30,17 +20,24 @@ class AuthController extends Controller
 
         $user = Auth::user();
 
-        if ($user->registration_progress !== 'completed') {
+        if ($user->status !== 'active') {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Your account is not active. Please contact the admin.'
+            ], 403);
+        }
+
+        if (!$user->hasCompletedRegistration()) {
             return response()->json([
                 'status' => 'error',
                 'message' => 'Complete your registration before logging in.',
                 'data' => [
                     'signup_email' => $user->email,
-                    'registration_progress' => $user->registration_progress,
+                    'registration_status' => $user->registration_status,
                 ]
             ], 403);
         }
-        
+            
         $token = $user->createToken('authToken')->plainTextToken;
 
         return response()->json([
@@ -49,18 +46,12 @@ class AuthController extends Controller
             'data' => [
                 'user_id' => $user->id,
                 'token' => $token,
-                'name' => $user->profile->first_name . ' ' . $user->profile->last_name,
+                'name' => $user->display_name,
                 'role' => $user->role,
             ]
         ]);
     }
 
-    /**
-     * Log out the authenticated user.
-     *
-     * @param Request $request
-     * @return \Illuminate\Http\JsonResponse
-     */
     public function logout(Request $request)
     {
         $request->user()->currentAccessToken()->delete();
@@ -68,6 +59,23 @@ class AuthController extends Controller
         return response()->json([
             'status' => 'success',
             'message' => 'Logged out successfully'
+        ]);
+    }
+
+    public function me(Request $request)
+    {
+        $user = Auth::user()->load('profile');
+        
+        return response()->json([
+            'status' => 'success',
+            'data' => [
+                'id' => $user->id,
+                'email' => $user->email,
+                'role' => $user->role,
+                'profile' => [
+                    'username' => $user->profile->username ?? null,
+                ],
+            ],
         ]);
     }
 }

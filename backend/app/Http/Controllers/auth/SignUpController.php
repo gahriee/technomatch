@@ -1,10 +1,11 @@
 <?php
 
-namespace App\Http\Controllers\API;
+namespace App\Http\Controllers\auth;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use App\Models\UserProfile;
+use App\Models\VerificationCode;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
@@ -39,16 +40,13 @@ class SignUpController extends Controller
             'terms_accepted.required' => 'You must accept the Terms and Conditions to proceed.',
             'terms_accepted.accepted' => 'You must accept the Terms and Conditions to proceed.',
         ]);
-$user = new User();
-$user->email = $request->email;
-        $user->password = Hash::make($request->password);
-        $user->registration_progress = 'information';
-        $user->save();
-        
+
         User::create([
             'email' => $request->email,
             'password' => Hash::make($request->password),
-            'registration_progress' => 'Information',
+            'registration_status' => 'information',
+            'role' => 'student', // Changed from 'player' to 'student' to match model options
+            'status' => 'activated' // Changed from 'active' to 'activated' to match model options
         ]);
 
         return response()->json([
@@ -67,34 +65,48 @@ $user->email = $request->email;
     {
         $request->validate([
             'email' => 'required|email|exists:users,email',
-            'role' => 'required|in:student,professor',
-            'gender' => 'required|in:male,female,others',
+            'role' => 'required|in:' . implode(',', User::getRoleOptions()),
+            'gender' => 'required|in:' . implode(',', UserProfile::getGenderOptions()),
             'firstname' => 'required|string|max:255',
             'lastname' => 'required|string|max:255',
             'university' => 'nullable|string|max:255',
         ]);
 
         $user = User::where('email', $request->email)->first();
-        if ($user->registration_progress !== 'information') {
+        if ($user->registration_status !== 'information') {
             return response()->json([
                 'status' => 'error',
                 'message' => 'Invalid signup step'
             ], 400);
         }
 
-        $user->profile()->create([
+        $code = str_pad(rand(0, 999999), 6, '0', STR_PAD_LEFT);
+        
+        $user->update([
+            'role' => $request->role,
+            'registration_status' => 'verification',
+        ]);
+
+        // Create verification code in the database
+        VerificationCode::create([
+            'user_id' => $user->id,
+            'code' => $code,
+            'type' => 'email_verification',
+            'expires_at' => now()->addMinutes(15),
+            'used' => false
+        ]);
+
+        UserProfile::create([
+            'user_id' => $user->id,
             'first_name' => ucwords(strtolower($request->firstname)),
             'last_name' => ucwords(strtolower($request->lastname)),
             'gender' => $request->gender,
             'university' => $request->university ? strtoupper($request->university) : null,
-        ]);
-
-        $code = str_pad(rand(0, 999999), 6, '0', STR_PAD_LEFT);
-        $user->update([
-            'role' => $request->role,
-            'registration_progress' => 'verification',
-            'verification_code' => $code,
-            'verification_code_expires_at' => now()->addMinutes(15),
+            'username' => Str::slug($request->firstname . '-' . $request->lastname . '-' . Str::random(5)),
+            'avatar' => '',
+            'bio' => '',
+            'rating' => 0,
+            'rank_id' => 1, // Default rank
         ]);
 
         Mail::to($user->email)->send(new VerificationCodeMail($code));
@@ -119,19 +131,31 @@ $user->email = $request->email;
         ]);
 
         $user = User::where('email', $request->email)->first();
-        if ($user->registration_progress !== 'verification') {
+        if ($user->registration_status !== 'verification') {
             return response()->json([
                 'status' => 'error',
                 'message' => 'Invalid signup step'
             ], 400);
         }
 
-        if ($user->verification_code !== $request->code || $user->verification_code_expires_at < now()) {
+        // Find the latest verification code for this user
+        $verificationCode = VerificationCode::where('user_id', $user->id)
+            ->where('code', $request->code)
+            ->where('type', 'email_verification')
+            ->where('used', false)
+            ->where('expires_at', '>', now())
+            ->latest()
+            ->first();
+
+        if (!$verificationCode) {
             return response()->json([
                 'status' => 'error',
                 'message' => 'Invalid or expired verification code'
             ], 400);
         }
+
+        // Mark the verification code as used
+        $verificationCode->markAsUsed();
 
         // Generate avatar for the user
         $avatarPath = $this->generateAvatar($user);
@@ -143,18 +167,34 @@ $user->email = $request->email;
             ]);
         }
 
+        $user->completeRegistration();
         $user->update([
-            'registration_progress' => 'completed',
             'email_verified_at' => now(),
-            'verification_code' => null,
-            'verification_code_expires_at' => null,
         ]);
 
         return response()->json([
             'status' => 'success',
             'message' => 'Email verified. Please log in.',
             'data' => [
-                'avatar_path' => $avatarPath ? url($avatarPath) : null
+                'avatar_path' => $avatarPath ? url($avatarPath) : null,
+                'user_info' => [
+                    'id' => $user->id,
+                    'email' => $user->email,
+                    'role' => $user->role,
+                    'status' => $user->status,
+                    'registration_status' => $user->registration_status,
+                    'profile' => $user->profile ? [
+                        'full_name' => $user->profile->full_name,
+                        'display_name' => $user->profile->display_name,
+                        'initials' => $user->profile->initials,
+                        'username' => $user->profile->username,
+                        'avatar_url' => $user->profile->avatar_url,
+                        'has_avatar' => $user->profile->hasAvatar(),
+                        'rating' => $user->profile->rating,
+                        'rating_level' => $user->profile->rating_level,
+                        'rating_level_display' => $user->profile->rating_level_display,
+                    ] : null,
+                ]
             ]
         ]);
     }
@@ -173,45 +213,68 @@ $user->email = $request->email;
             return null;
         }
 
-        // Generate a unique filename
-        $uniqueName = 'avatar_' . Str::uuid() . '.svg';
-        
-        // Create direct path to public directory
-        $publicAvatarDir = public_path('avatars');
-        $avatarPath = 'avatars/' . $uniqueName; // For database storage
-        $fullPath = public_path($avatarPath); // Full server path
-        
-        // Get initials from name
-        $initials = strtoupper(substr($profile->first_name, 0, 1) . substr($profile->last_name, 0, 1));
-        
-        // Define background colors (Google-like)
-        $colors = [
-            '#DB4437', // Red
-            '#0F9D58', // Green
-            '#4285F4', // Blue
-            '#F4B400', // Yellow
-        ];
-        
-        // Select random color
-        $bgColor = $colors[array_rand($colors)];
-        
-        // Create SVG content
-        $svgContent = <<<SVG
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
-  <rect width="200" height="200" fill="$bgColor" />
-  <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="Arial, sans-serif" font-size="80" font-weight="bold" fill="white">$initials</text>
-</svg>
-SVG;
-        
-        // Make sure the avatars directory exists in public
-        if (!file_exists($publicAvatarDir)) {
-            mkdir($publicAvatarDir, 0755, true);
+        try {
+            // Use the model's initials accessor
+            $initials = $profile->initials;
+            
+            // Create a 200x200 image using GD library
+            $image = imagecreate(200, 200);
+            
+            // Define colors matching CreateUser.jsx exactly
+            $colors = [
+                [211, 47, 47],   // #D32F2F - Red
+                [25, 118, 210],  // #1976D2 - Blue  
+                [56, 142, 60],   // #388E3C - Green
+                [251, 192, 45],  // #FBC02D - Yellow
+                [123, 31, 162],  // #7B1FA2 - Purple
+            ];
+            
+            // Pick a random color
+            $colorIndex = array_rand($colors);
+            $bgColor = $colors[$colorIndex];
+            
+            // Set background color
+            $backgroundColor = imagecolorallocate($image, $bgColor[0], $bgColor[1], $bgColor[2]);
+            imagefill($image, 0, 0, $backgroundColor);
+            
+            // Set text color (white)
+            $textColor = imagecolorallocate($image, 255, 255, 255);
+            
+            // Use built-in font size 5 (largest available) for better visibility
+            // This approximates the 80px font size from CreateUser.jsx
+            $fontSize = 5;
+            $fontWidth = imagefontwidth($fontSize);
+            $fontHeight = imagefontheight($fontSize);
+            
+            // Calculate text position to center it
+            $textWidth = strlen($initials) * $fontWidth;
+            $x = (200 - $textWidth) / 2;
+            $y = (200 - $fontHeight) / 2;
+            
+            // Add text to image
+            imagestring($image, $fontSize, $x, $y, $initials, $textColor);
+            
+            // Generate a unique filename
+            $uniqueName = 'avatar_' . Str::uuid() . '.png';
+            $avatarPath = 'avatars/' . $uniqueName;
+            $fullPath = public_path($avatarPath);
+            
+            // Make sure the avatars directory exists in public
+            $publicAvatarDir = public_path('avatars');
+            if (!file_exists($publicAvatarDir)) {
+                mkdir($publicAvatarDir, 0755, true);
+            }
+            
+            // Save the image as PNG (matching CreateUser.jsx format)
+            imagepng($image, $fullPath);
+            imagedestroy($image);
+            
+            return $avatarPath;
+            
+        } catch (\Exception $e) {
+            // If avatar generation fails, return null (no avatar)
+            return null;
         }
-
-        // Save the SVG file directly to public directory
-        file_put_contents($fullPath, $svgContent);
-        
-        return $avatarPath;
     }
 
     /**
@@ -225,17 +288,27 @@ SVG;
         $request->validate(['email' => 'required|email|exists:users,email']);
 
         $user = User::where('email', $request->email)->first();
-        if ($user->registration_progress !== 'verification') {
+        if ($user->registration_status !== 'verification') {
             return response()->json([
                 'status' => 'error',
                 'message' => 'Invalid signup step'
             ], 400);
         }
 
+        // Invalidate any existing verification codes
+        VerificationCode::where('user_id', $user->id)
+            ->where('type', 'email_verification')
+            ->where('used', false)
+            ->update(['used' => true]);
+
+        // Create a new verification code
         $code = str_pad(rand(0, 999999), 6, '0', STR_PAD_LEFT);
-        $user->update([
-            'verification_code' => $code,
-            'verification_code_expires_at' => now()->addMinutes(15),
+        VerificationCode::create([
+            'user_id' => $user->id,
+            'code' => $code,
+            'type' => 'email_verification',
+            'expires_at' => now()->addMinutes(15),
+            'used' => false
         ]);
 
         Mail::to($user->email)->send(new VerificationCodeMail($code));

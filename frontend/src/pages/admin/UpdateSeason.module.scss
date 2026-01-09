@@ -1,0 +1,169 @@
+.container {
+  padding: 32px;
+  background: var(--bg);
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.headerContainer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+
+  h2 {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text);
+    position: relative;
+
+    &:after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 40px;
+      height: 4px;
+      background: var(--primary-gradient);
+      border-radius: 2px;
+    }
+  }
+}
+
+.formContainer {
+  width: 100%;
+}
+
+.formSection {
+  background: var(--secondary-bg);
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  margin-bottom: 24px;
+
+  .sectionHeader {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border);
+    background: var(--primary-bg);
+
+    svg {
+      color: var(--primary-color);
+      font-size: 18px;
+    }
+
+    h3 {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text);
+      margin: 0;
+    }
+  }
+
+  .formContent {
+    padding: 24px;
+  }
+}
+
+.formRow {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 16px;
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+  }
+
+  > .inputGroup {
+    flex: 1;
+  }
+}
+
+.inputGroup {
+  margin-bottom: 20px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.errorBanner {
+  background-color: var(--error-outline);
+  color: var(--error-color);
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+
+  p {
+    margin: 0;
+    font-size: 14px;
+  }
+}
+
+.loadingOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  backdrop-filter: blur(8px);
+
+  p {
+    margin-top: 24px;
+    font-size: 18px;
+    font-weight: 600;
+    color: white;
+    text-align: center;
+  }
+}
+
+.formActions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 32px;
+
+  .submitBtn {
+    min-width: 160px;
+    font-weight: 500;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 16px;
+  }
+
+  .headerContainer {
+    flex-direction: column;
+    gap: 16px;
+    text-align: center;
+
+    h2 {
+      font-size: 24px;
+    }
+  }
+
+  .formSection .formContent {
+    padding: 20px;
+  }
+}

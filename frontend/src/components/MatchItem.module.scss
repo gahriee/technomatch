@@ -1,0 +1,314 @@
+@use "../styles/theme.scss" as *;
+
+.matchItem {
+  background: var(--secondary-bg);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-sm);
+  padding: 1rem;
+  margin-bottom: 1rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+  
+  &.clickable {
+    cursor: pointer;
+    
+    &:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-lg);
+    }
+    
+    &:active {
+      transform: translateY(-1px);
+    }
+  }
+  
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 100%;
+    background: linear-gradient(
+      to right,
+      var(--primary-color),
+      var(--secondary-color)
+    );
+  }
+  
+  &.result_win {
+    background: linear-gradient(to right, rgba(var(--success-color-rgb), 0.05), rgba(var(--success-color-rgb), 0.02));
+    border-left: 4px solid var(--success-color);
+    
+    &::before {
+      background: var(--success-color);
+    }
+  }
+  
+  &.result_loss {
+    background: linear-gradient(to right, rgba(var(--error-color-rgb), 0.05), rgba(var(--error-color-rgb), 0.02));
+    border-left: 4px solid var(--error-color);
+    
+    &::before {
+      background: var(--error-color);
+    }
+  }
+  
+  &.result_draw {
+    background: linear-gradient(to right, rgba(var(--warning-color-rgb), 0.05), rgba(var(--warning-color-rgb), 0.02));
+    border-left: 4px solid var(--warning-color);
+    
+    &::before {
+      background: var(--warning-color);
+    }
+  }
+}
+
+.matchHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.matchResult {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex: 1;
+}
+
+.resultIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 1.25rem;
+  
+  &.win {
+    background-color: rgba(var(--success-color-rgb), 0.15);
+    color: var(--success-color);
+  }
+  
+  &.loss {
+    background-color: rgba(var(--error-color-rgb), 0.15);
+    color: var(--error-color);
+  }
+  
+  &.draw {
+    background-color: rgba(var(--warning-color-rgb), 0.15);
+    color: var(--warning-color);
+  }
+}
+
+.resultText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.resultLabel {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.resultStatus {
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: capitalize;
+  color: var(--secondary-text);
+}
+
+.matchSummary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.5rem 0;
+}
+
+.scoreInfo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.scoreLabel {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--secondary-text);
+}
+
+.scoreValue {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.pointsLabel {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: white;
+}
+
+.pointsValue {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.pointsChange {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: var(--border-radius-xs);
+  font-size: 0.875rem;
+  font-weight: 600;
+  
+  &.pointsUp {
+    background: var(--success-color);
+    color: white;
+    box-shadow: 0 2px 4px rgba(var(--success-color-rgb), 0.4);
+    border: 1px solid var(--success-dark);
+    
+    .pointsValue {
+      color: white;
+    }
+  }
+  
+  &.pointsDown {
+    background: var(--error-color);
+    color: white;
+    box-shadow: 0 2px 4px rgba(var(--error-color-rgb), 0.4);
+    border: 1px solid var(--error-dark);
+    
+    .pointsValue {
+      color: white;
+    }
+  }
+}
+
+.matchDetails {
+  margin-bottom: 1rem;
+}
+
+.problemInfo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+  
+  .codeIcon {
+    color: var(--primary-color);
+    font-size: 0.875rem;
+  }
+}
+
+.problemTitle {
+  color: var(--text);
+  font-weight: 500;
+  font-size: 0.875rem;
+}
+
+.matchStats {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 60px;
+}
+
+.statLabel {
+  font-size: 0.75rem;
+  color: var(--secondary-text);
+  font-weight: 500;
+}
+
+.statValue {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.matchFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+
+.timeInfo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  
+  .timeIcon {
+    color: var(--secondary-text);
+    font-size: 0.75rem;
+  }
+}
+
+.matchTime {
+  font-size: 0.75rem;
+  color: var(--secondary-text);
+  font-weight: 500;
+}
+
+.finishedBadge {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.5rem;
+  background: var(--success-color);
+  color: white;
+  border-radius: var(--border-radius-xs);
+  font-size: 0.625rem;
+  font-weight: 600;
+  box-shadow: 0 2px 4px rgba(var(--success-color-rgb), 0.4);
+  border: 1px solid var(--success-dark);
+  
+  .trophyIcon {
+    font-size: 0.75rem;
+  }
+}
+
+.viewButton {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.5rem;
+  background: var(--primary-color);
+  color: white;
+  border-radius: var(--border-radius-xs);
+  font-size: 0.625rem;
+  font-weight: 600;
+  box-shadow: 0 2px 4px rgba(var(--primary-color-rgb), 0.4);
+  border: 1px solid var(--primary-dark);
+  transition: all 0.2s ease;
+  
+  &:hover {
+    background: var(--primary-dark);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(var(--primary-color-rgb), 0.5);
+  }
+  
+  .viewIcon {
+    font-size: 0.75rem;
+  }
+} 

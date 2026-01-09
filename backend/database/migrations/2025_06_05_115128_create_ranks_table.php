@@ -13,7 +13,16 @@ return new class extends Migration
     {
         Schema::create('ranks', function (Blueprint $table) {
             $table->id();
+            $table->string('title');
+            $table->integer('order');
+            $table->string('icon')->nullable();
+            $table->string('color')->default('#000000');
             $table->timestamps();
+
+            $table->unique('title');
+            $table->index('title');
+            $table->index('order');
+            $table->softDeletes();
         });
     }
 

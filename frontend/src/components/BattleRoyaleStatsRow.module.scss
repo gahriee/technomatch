@@ -1,0 +1,53 @@
+@use "../styles/theme.scss" as *;
+
+.row { 
+  display: grid;
+  gap: 1rem; 
+  width: 100%; 
+  grid-template-columns: 1fr;
+}
+
+.col { 
+  width: 100%;
+}
+
+/* Medal accent borders similar to leaderboard */
+.top1 { 
+  border: 1px solid #FFD700 !important; 
+  background: linear-gradient(to right, rgba(255,215,0,0.10), var(--primary-bg)); 
+  box-shadow: 0 6px 16px rgba(255, 215, 0, 0.22); 
+}
+
+.top2 { 
+  border: 1px solid #C0C0C0 !important; 
+  background: linear-gradient(to right, rgba(192,192,192,0.10), var(--primary-bg)); 
+  box-shadow: 0 6px 16px rgba(192, 192, 192, 0.22); 
+}
+
+.top3 { 
+  border: 1px solid var(--warning-color) !important; 
+  background: linear-gradient(to right, rgba(205,127,50,0.10), var(--primary-bg)); 
+  box-shadow: 0 6px 16px rgba(205, 127, 50, 0.22); 
+}
+
+// Responsive breakpoints
+@media (min-width: 769px) {
+  .row {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (min-width: 481px) and (max-width: 768px) {
+  .row {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .row {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+}
+

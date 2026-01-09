@@ -1,0 +1,232 @@
+@use "../styles/theme.scss" as *;
+
+// --- Animations (Global/Shared) ---
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scaleInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes glowPulse {
+
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: scale(0.8);
+  }
+
+  50% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+// --- Common Layouts ---
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  position: relative;
+  z-index: 2;
+}
+
+.home {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+// --- CTA Section ---
+.cta {
+  padding: 6rem 0;
+  background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(50, 0, 0, 0.8)), url("../assets/images/trophy.svg"); // Add a bg image
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  text-align: center;
+  color: #fff;
+
+  .ctaContent {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+
+    h2 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 800;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+
+      &.animateIn {
+        animation: fadeInUp 0.7s forwards;
+      }
+
+      span {
+        color: var(--primary-color);
+      }
+    }
+
+    p {
+      font-size: clamp(1.1rem, 2vw, 1.3rem);
+      margin-bottom: 2.5rem;
+      color: rgba(255, 255, 255, 0.9);
+      opacity: 0;
+
+      &.fadeIn {
+        animation: fadeInUp 0.7s forwards 0.2s;
+      }
+    }
+
+    .ctaButtons {
+      display: flex;
+      gap: 1.5rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      opacity: 0;
+
+      &.scaleIn {
+        animation: scaleInUp 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards 0.4s;
+      }
+    }
+  }
+}
+
+// --- Footer ---
+.footer {
+  background: var(--secondary-bg);
+  padding: 4rem 0 2rem;
+  border-top: 1px solid var(--border);
+
+  &-container {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+    // Update: Constrain width and center
+    max-width: 1200px;
+    margin: 0 auto 3rem auto;
+  }
+
+  &-logo {
+    font-size: 1.8rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    color: var(--primary-text);
+
+    span {
+      color: var(--primary-color);
+    }
+  }
+
+  &-social {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1.5rem;
+
+    a {
+      color: var(--secondary-text);
+      font-size: 1.2rem;
+      transition: color 0.2s;
+
+      &:hover {
+        color: var(--primary-color);
+      }
+    }
+  }
+
+  &-title {
+    font-size: 1.1rem;
+    margin-bottom: 1.5rem;
+    color: var(--primary-text);
+  }
+
+  &-links {
+    list-style: none;
+    padding: 0;
+
+    li {
+      margin-bottom: 0.8rem;
+    }
+
+    a {
+      color: var(--secondary-text);
+      text-decoration: none;
+      font-size: 0.95rem;
+
+      &:hover {
+        color: var(--primary-color);
+      }
+    }
+  }
+
+  &-bottom {
+    border-top: 1px solid rgba(var(--border-rgb), 0.1);
+    padding-top: 2rem;
+    text-align: center;
+    color: var(--secondary-text);
+    font-size: 0.9rem;
+    // Optional: Constrain the bottom copyright text width too if desired
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+}
+
+// Common Media Queries
+@media (max-width: 1024px) {
+  .container {
+    padding: 0 2rem;
+  }
+
+  .footer-container {
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    padding: 0 2rem; // Ensure padding on smaller screens since max-width might hit edges
+  }
+}
+
+@media (max-width: 768px) {
+  .footer-container {
+    grid-template-columns: 1fr;
+    text-align: center;
+
+    .footer-social {
+      justify-content: center;
+    }
+  }
+}

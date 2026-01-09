@@ -1,0 +1,244 @@
+@use "../../styles/theme.scss" as *;
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes glowPulse {
+
+    0%,
+    100% {
+        opacity: 0.4;
+        transform: scale(0.8);
+    }
+
+    50% {
+        opacity: 0.6;
+        transform: scale(1);
+    }
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    position: relative;
+    z-index: 2;
+}
+
+.sectionTitle {
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    text-align: center;
+    margin-bottom: 3rem;
+    font-weight: 800;
+    color: var(--text);
+    opacity: 0;
+
+    span {
+        color: var(--primary-color);
+        position: relative;
+        display: inline-block;
+
+        &::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--primary-color);
+            border-radius: 2px;
+            opacity: 0.6;
+        }
+    }
+
+    &.animateIn {
+        animation: fadeInUp 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    }
+}
+
+.sectionDescription {
+    text-align: center;
+    font-size: clamp(1rem, 3vw, 1.2rem);
+    color: var(--secondary-text);
+    max-width: 700px;
+    margin: 0 auto 4rem;
+    line-height: 1.6;
+    padding: 0 1rem;
+}
+
+.sectionDecoration {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+
+    .glowOrb {
+        position: absolute;
+        width: clamp(200px, 40vw, 500px);
+        height: clamp(200px, 40vw, 500px);
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(var(--primary-color-rgb), 0.15), transparent 70%);
+        filter: blur(40px);
+        animation: glowPulse 8s ease-in-out infinite;
+    }
+}
+
+.faq {
+    padding: 6rem 0;
+    background: var(--bg);
+    width: 100%;
+
+    .faqGrid {
+        max-width: 800px;
+        margin: 0 auto;
+        opacity: 0;
+
+        &.visible {
+            animation: fadeInUp 0.8s forwards;
+        }
+    }
+
+    .faqItem {
+        border-bottom: 1px solid rgba(var(--border-rgb), 0.1);
+        margin-bottom: 1rem;
+
+        .faqQuestion {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 0;
+            background: none;
+            border: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--primary-text);
+            text-align: left;
+            cursor: pointer;
+            gap: 1rem; // Prevents text hitting icon
+
+            .faqIcon {
+                font-size: 1.5rem;
+                color: var(--primary-color);
+                flex-shrink: 0; // Prevents icon from squishing
+                transition: transform 0.3s ease;
+            }
+
+            &[aria-expanded="true"] .faqIcon {
+                transform: rotate(180deg); // Optional: Rotate interaction
+            }
+        }
+
+        .faqAnswer {
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+
+            .faqAnswerContent {
+                padding-bottom: 1.5rem;
+                color: var(--secondary-text);
+                line-height: 1.6;
+                padding-right: 2rem; // Keep text away from right edge
+            }
+        }
+    }
+
+    .faqCta {
+        text-align: center;
+        margin-top: 3rem;
+        opacity: 0;
+
+        &.fadeIn {
+            animation: fadeIn 0.8s forwards;
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+            color: var(--secondary-text);
+        }
+    }
+}
+
+// --- Tailwind Breakpoints for Responsiveness ---
+
+// LG (max-width: 1024px)
+@media (max-width: 1024px) {
+    .container {
+        padding: 0 2rem;
+    }
+
+    .faq {
+        padding: 5rem 0;
+    }
+}
+
+// MD (max-width: 768px)
+@media (max-width: 768px) {
+    .sectionTitle {
+        margin-bottom: 2rem;
+    }
+
+    .sectionDescription {
+        margin-bottom: 3rem;
+        font-size: 1rem;
+    }
+
+    .faq {
+        padding: 4rem 0;
+
+        .faqItem {
+            .faqQuestion {
+                padding: 1.25rem 0;
+                font-size: 1.05rem;
+            }
+        }
+    }
+}
+
+// SM (max-width: 640px)
+@media (max-width: 640px) {
+    .faq {
+        padding: 3rem 0;
+
+        .faqItem {
+            .faqQuestion {
+                padding: 1rem 0;
+                font-size: 1rem;
+
+                .faqIcon {
+                    font-size: 1.2rem;
+                }
+            }
+
+            .faqAnswer {
+                .faqAnswerContent {
+                    padding-bottom: 1.25rem;
+                    padding-right: 0; // Reclaim space on mobile
+                    font-size: 0.95rem;
+                }
+            }
+        }
+    }
+}

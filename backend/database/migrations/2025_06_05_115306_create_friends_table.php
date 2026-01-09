@@ -11,9 +11,19 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('friends', function (Blueprint $table) {
+        Schema::create('friendships', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('user_one_id')->constrained('users')->onDelete('cascade');
+            $table->foreignId('user_two_id')->constrained('users')->onDelete('cascade');
+            $table->foreignId('requested_by_id')->constrained('users')->onDelete('cascade');
+            $table->enum('status', ['pending', 'accepted', 'rejected', 'unfriended', 'blocked']);
+            $table->string('notes')->nullable();
             $table->timestamps();
+            $table->softDeletes();
+
+            $table->unique(['user_one_id', 'user_two_id']);
+            $table->index(['user_one_id', 'user_two_id']);
+            $table->index('status');
         });
     }
 

@@ -1,1 +1,10 @@
 export { default as Dashboard } from "./Dashboard";
+export { default as Progressive } from "./Progressive";
+export { default as ProgressiveGame } from "./ProgressiveGame";
+export { default as RankedLobby } from "./RankedLobby";
+export { default as RankedMatch } from "./RankedMatch";
+export { default as Leaderboard } from "./Leaderboard";
+export { default as RecentMatch } from "./RecentMatch";
+export { default as Competition } from "./Competition";
+export { default as CompetitionMatch } from "./CompetitionMatch";
+export { default as CompetitionDetail } from "./CompetitionDetail";

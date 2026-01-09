@@ -1,5 +1,6 @@
 import React, { createContext, useState, useEffect, useContext } from "react";
-import Cookies from "js-cookie"; // Import js-cookie
+import axios from "axios";
+import { apiRequest } from "../utils/apiRequests";
 
 const AuthContext = createContext();
 
@@ -9,80 +10,75 @@ export const AuthProvider = ({ children }) => {
     localStorage.getItem("username") || ""
   );
   const [userRole, setUserRole] = useState(
-    localStorage.getItem("role") || "Guest"
+    localStorage.getItem("role") || "guest"
   );
   const [userId, setUserId] = useState(localStorage.getItem("user_id") || null);
-  const [theme, setTheme] = useState("light"); // Default theme
 
-  // Fetch theme from cookie and auth data on mount
   useEffect(() => {
-    // Get theme from cookie (e.g., 'light' or 'dark')
-    const savedTheme = Cookies.get("theme") || "light";
-    setTheme(savedTheme);
+    const requestInterceptor = axios.interceptors.request.use(
+      (config) => {
+        if (token) {
+          config.headers.Authorization = `Bearer ${token}`;
+        }
+        return config;
+      },
+      (error) => {
+        return Promise.reject(error);
+      }
+    );
 
-    // Apply theme to <body>
-    document.body.classList.remove("light", "dark");
-    document.body.classList.add(savedTheme);
+    return () => {
+      axios.interceptors.request.eject(requestInterceptor);
+    };
+  }, [token]);
 
-    // Existing auth logic
+  useEffect(() => {
     if (token) {
-      fetch("/api/user", {
-        headers: { Authorization: `Bearer ${token}` },
-      })
-        .then((res) => {
-          if (!res.ok) throw new Error("Invalid token");
-          return res.json();
-        })
+      apiRequest("/api/user", {}, 'get')
         .then((data) => {
-          setUserRole(data.data.role);
-          setUsername(`${data.data.profile.username}`);
-          setUserId(data.data.id);
-          localStorage.setItem("username", `${data.data.profile.username}`);
-          localStorage.setItem("role", data.data.role);
-          localStorage.setItem("user_id", data.data.id);
+          const role = data?.data?.role;
+          const id = data?.data?.id;
+          const uname = data?.data?.profile?.username ?? '';
+          setUserRole(role);
+          setUsername(uname);
+          setUserId(id);
+          localStorage.setItem("username", uname);
+          localStorage.setItem("role", role);
+          localStorage.setItem("user_id", id);
         })
-        .catch(() => {
+        .catch((error) => {
           handleLogout();
         });
     }
   }, [token]);
 
-  // Update theme and cookie when theme changes
-  useEffect(() => {
-    document.body.classList.remove("light", "dark");
-    document.body.classList.add(theme);
-    Cookies.set("theme", theme, { expires: 365 });
-  }, [theme]);
-
-  const login = (newToken, username, role) => {
+  const login = (newToken, username, role, userIdParam) => {
     setToken(newToken);
     setUsername(username);
     setUserRole(role);
+    setUserId(userIdParam);
     localStorage.setItem("username", username);
     localStorage.setItem("token", newToken);
     localStorage.setItem("role", role);
-    localStorage.setItem("user_id", userId);
+    localStorage.setItem("user_id", userIdParam);
   };
 
   const handleLogout = () => {
-    fetch("/api/logout", {
-      method: "POST",
-      headers: { Authorization: `Bearer ${token}` },
-    }).finally(() => {
-      setToken(null);
-      setUsername("");
-      setUserRole("Guest");
-      localStorage.removeItem("username");
-      localStorage.removeItem("token");
-      localStorage.removeItem("role");
-      localStorage.removeItem("user_id");
-    });
+    apiRequest("/api/logout", {}, 'post')
+      .finally(() => {
+        setToken(null);
+        setUsername("");
+        setUserRole("guest");
+        setUserId(null);
+        localStorage.removeItem("username");
+        localStorage.removeItem("token");
+        localStorage.removeItem("role");
+        localStorage.removeItem("user_id");
+      });
   };
 
-  // Function to update theme
-  const updateTheme = (newTheme) => {
-    setTheme(newTheme);
-  };
+  const isAuthenticated = Boolean(token);
+  const userHasRole = (roles) => Array.isArray(roles) ? roles.includes(userRole) : userRole === roles;
 
   return (
     <AuthContext.Provider
@@ -93,8 +89,8 @@ export const AuthProvider = ({ children }) => {
         login,
         logout: handleLogout,
         userId,
-        theme,
-        setTheme: updateTheme,
+        isAuthenticated,
+        userHasRole,
       }}
     >
       {children}

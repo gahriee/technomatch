@@ -13,7 +13,14 @@ return new class extends Migration
     {
         Schema::create('test_cases', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('problem_id')->constrained('problems')->onDelete('cascade');
+            $table->string('input');
+            $table->string('output');
+            $table->boolean('is_hidden');
             $table->timestamps();
+            $table->softDeletes();
+
+            $table->index('is_hidden');
         });
     }
 

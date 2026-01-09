@@ -1,0 +1,43 @@
+@use '../../styles/theme.scss' as *;
+
+.themeToggle {
+  background: transparent;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 50%;
+  color: var(--text);
+  transition: all 0.3s ease;
+  
+  &:hover {
+    background: rgba(var(--primary-color-rgb), 0.1);
+    transform: scale(1.1);
+  }
+  
+  &:active {
+    transform: scale(0.95);
+  }
+  
+  svg {
+    font-size: 1.2rem;
+  }
+}
+
+.light .themeToggle {
+  color: var(--primary-text);
+  
+  svg {
+    filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.1));
+  }
+}
+
+.dark .themeToggle {
+  color: var(--primary-text);
+  
+  svg {
+    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3));
+  }
+} 

@@ -1,0 +1,199 @@
+@import "../../styles/theme.scss";
+
+@keyframes pulse {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(var(--primary-color-rgb), 0.7); }
+  70% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(var(--primary-color-rgb), 0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(var(--primary-color-rgb), 0); }
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes waitingTextPulse {
+  0% { opacity: 0.6; transform: scale(0.98); }
+  50% { opacity: 1; transform: scale(1.02); }
+  100% { opacity: 0.6; transform: scale(0.98); }
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.spinner {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 1s infinite linear;
+  margin-right: 8px;
+}
+
+.roomContainer {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+  min-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  justify-content: center;
+}
+
+.roomHeader {
+  background: var(--primary-color);
+  padding: 1.5rem;
+  border-radius: 8px;
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  text-align: center;
+
+  h1 { font-size: 1.75rem; margin: 0 0 1rem 0; }
+}
+
+
+.battleground {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 2rem;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background: var(--secondary-bg);
+  border-radius: 8px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+  position: relative;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+}
+
+.playerCard { width: 100%; max-width: 400px; margin: 0 auto; }
+
+.player {
+  background: var(--primary-bg);
+  border-radius: 8px;
+  padding: 1.5rem;
+  position: relative;
+  transition: var(--transition);
+  border: 2px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  &.ready { border-color: var(--success-color); background: var(--primary-bg); box-shadow: 0 0 0 3px var(--success-outline); }
+  &.empty {
+    display: flex; flex-direction: column; align-items: center; gap: 1rem; color: var(--tertiary-text);
+    border-style: dashed; min-height: 200px; justify-content: center;
+  }
+
+  .hostBadge {
+    position: absolute; top: -10px; right: -10px; background: var(--warning-color); color: white; width: 24px; height: 24px;
+    border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; box-shadow: 0 4px 10px rgba(0,0,0,0.15); animation: pulse 2s infinite;
+  }
+
+  .kickBadge {
+    position: absolute; top: -10px; left: -10px; background: var(--error-color); color: white; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; box-shadow: 0 4px 10px rgba(0,0,0,0.15); cursor: pointer; transition: var(--transition);
+    &:hover { transform: scale(1.1); filter: brightness(0.95); }
+  }
+}
+
+.playerContent { text-align: center; width: 100%; display: flex; flex-direction: column; align-items: center; }
+.playerContent h3 { margin: 0.5rem 0; font-size: 1.25rem; color: var(--text); }
+
+.playerAvatar { width: 80px; height: 80px; border-radius: 50%; overflow: hidden; margin-bottom: 0.5rem; border: 3px solid var(--primary-color); animation: pulse 2s infinite; }
+.playerAvatar img { width: 100%; height: 100%; object-fit: cover; }
+.avatarPlaceholder { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: var(--primary-gradient); color: #fff; font-size: 2rem; font-weight: bold; }
+
+.playerRating { display: flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.25rem 0; color: var(--text); font-weight: 600; margin-bottom: 0.75rem; }
+.playerRank { display: flex; align-items: center; font-size: 0.9rem; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; text-shadow: 0 1px 2px rgba(0,0,0,0.2); }
+.playerRank::before { content: '•'; margin-right: 0.25rem; display: inline-block; }
+
+.emptyPlayerContent { display: flex; flex-direction: column; align-items: center; gap: 1rem; }
+.emptyAvatar { width: 80px; height: 80px; border-radius: 50%; background: rgba(var(--primary-color-rgb), 0.1); display: flex; align-items: center; justify-content: center; color: var(--tertiary-text); font-size: 2rem; border: 2px dashed var(--border); }
+.pulsingAvatar { animation: pulse 2s infinite ease-in-out; background: linear-gradient(135deg, rgba(var(--primary-color-rgb), 0.2), rgba(0,0,0,0.05)); border: 2px dashed rgba(var(--primary-color-rgb), 0.5); }
+.waitingText { color: var(--tertiary-text); font-size: 1rem; position: relative; animation: waitingTextPulse 2s infinite ease-in-out; font-weight: 500; }
+
+.versus {
+  width: 80px; height: 80px; background: rgba(var(--primary-color-rgb), 0.5); border: 2px solid var(--primary-color); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 700; box-shadow: 0 10px 25px rgba(0,0,0,0.2); position: relative; z-index: 1; animation: pulse 2s infinite, gradientShift 3s ease infinite;
+}
+
+.roomActions {
+  display: flex; justify-content: center; gap: 1rem; padding-top: 1rem;
+  @media (max-width: 768px) { flex-direction: column; align-items: center; }
+}
+
+
+.playerPoints {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  margin: 1rem 0;
+}
+
+.pointsValue {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--primary-color);
+}
+
+.pointsLabel {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.matchStatus {
+  display: flex;
+  justify-content: center;
+  margin-top: 0.5rem;
+  
+  span {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    
+    &.finished {
+      background: rgba(34, 197, 94, 0.1);
+      color: var(--success-color);
+      border: 1px solid rgba(34, 197, 94, 0.2);
+    }
+    
+    &.inProgress {
+      background: rgba(251, 146, 60, 0.1);
+      color: var(--warning-color);
+      border: 1px solid rgba(251, 146, 60, 0.2);
+    }
+  }
+}
+
+.matchOngoingMessage {
+  text-align: center;
+  padding: 2rem;
+  
+  h3 {
+    color: var(--warning-color);
+    margin-bottom: 0.5rem;
+    font-size: 1.2rem;
+  }
+  
+  p {
+    color: var(--text-secondary);
+    margin: 0;
+  }
+}
+

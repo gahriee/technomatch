@@ -1,0 +1,581 @@
+@use "../../styles/theme.scss" as *;
+
+// --- Animations ---
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes scaleInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes glowPulse {
+
+    0%,
+    100% {
+        opacity: 0.4;
+        transform: scale(0.8);
+    }
+
+    50% {
+        opacity: 0.6;
+        transform: scale(1);
+    }
+}
+
+@keyframes bounce {
+
+    0%,
+    100% {
+        transform: translateX(-50%) translateY(0);
+    }
+
+    50% {
+        transform: translateX(-50%) translateY(-10px);
+    }
+}
+
+// --- Layout ---
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    position: relative;
+    z-index: 2;
+}
+
+.sectionTitle {
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    text-align: center;
+    margin-bottom: 3rem;
+    font-weight: 800;
+    color: var(--text);
+    opacity: 0;
+
+    span {
+        color: var(--primary-color);
+        position: relative;
+        display: inline-block;
+
+        &::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--primary-color);
+            border-radius: 2px;
+            opacity: 0.6;
+        }
+    }
+
+    &.animateIn {
+        animation: fadeInUp 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    }
+}
+
+.sectionDecoration {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+
+    .glowOrb {
+        position: absolute;
+        width: clamp(200px, 40vw, 500px);
+        height: clamp(200px, 40vw, 500px);
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(var(--primary-color-rgb), 0.15), transparent 70%);
+        filter: blur(40px);
+        animation: glowPulse 8s ease-in-out infinite;
+    }
+}
+
+.leaderboard {
+    padding: 6rem 0;
+    width: 100%;
+
+    .leaderboardContainer {
+        margin-top: 3rem;
+        opacity: 0;
+
+        &.scaleIn {
+            animation: scaleInUp 0.8s forwards;
+        }
+
+        // --- Top 3 Podium Area ---
+        .topThreeContainer {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+            min-height: 250px;
+
+            .topLeaderboardItem {
+                text-align: center;
+                position: relative;
+                width: 130px;
+                transition: transform 0.3s ease;
+                opacity: 0;
+
+                &.visible {
+                    animation: fadeInUp 0.5s forwards;
+                    animation-delay: var(--delay);
+                }
+
+                // Container for Avatar + Rank Badge
+                .avatarContainer {
+                    position: relative;
+                    width: 80px;
+                    height: 80px;
+                    margin: 0 auto 10px;
+                }
+
+                .topAvatar {
+                    width: 100%;
+                    height: 100%;
+                    border-radius: 50%;
+                    background-size: cover;
+                    background-position: center;
+                    border: 3px solid var(--secondary-bg);
+                    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 1.5rem;
+                    font-weight: bold;
+                    color: rgba(0, 0, 0, 0.5);
+                }
+
+                .topRankNumber {
+                    position: absolute;
+                    bottom: -8px; // Push slightly below the avatar
+                    left: 50%; // Center horizontally
+                    transform: translateX(-50%); // Perfect centering
+                    width: 26px;
+                    height: 26px;
+                    border-radius: 50%;
+                    color: #000;
+                    font-weight: bold;
+                    font-size: 0.85rem;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    z-index: 2;
+                    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2); // Add subtle shadow for depth
+                    border: 2px solid var(--secondary-bg); // White border to separate from avatar
+                }
+
+                .topUsername {
+                    font-weight: bold;
+                    color: var(--primary-text);
+                    font-size: 0.9rem;
+                    margin-bottom: 2px;
+                    white-space: nowrap;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                }
+
+                .topRank {
+                    font-size: 0.75rem;
+                    color: var(--secondary-text);
+                    margin-bottom: 4px;
+                }
+
+                .topPoints {
+                    font-size: 0.85rem;
+                    color: var(--primary-color);
+                    font-weight: 700;
+                }
+
+                .crown {
+                    position: absolute;
+                    top: -35px;
+                    left: 50%;
+                    transform: translateX(-50%);
+                    font-size: 1.8rem;
+                    animation: bounce 2s infinite;
+                }
+
+                // Podium Styling - Adjust sizes for ranks
+                &.firstPlace {
+                    order: 2;
+                    z-index: 2;
+                    transform: scale(1.1);
+
+                    .avatarContainer {
+                        width: 100px;
+                        height: 100px;
+                    }
+
+                    .topAvatar {
+                        border-color: #FFD700;
+                    }
+
+                    .topRankNumber {
+                        background: #FFD700;
+                    }
+                }
+
+                &.secondPlace {
+                    order: 1;
+
+                    .topAvatar {
+                        border-color: #C0C0C0;
+                    }
+
+                    .topRankNumber {
+                        background: #C0C0C0;
+                    }
+                }
+
+                &.thirdPlace {
+                    order: 3;
+
+                    .topAvatar {
+                        border-color: #CD7F32;
+                    }
+
+                    .topRankNumber {
+                        background: #CD7F32;
+                    }
+                }
+            }
+        }
+
+        // --- List View ---
+        .leaderboardContent {
+            background: var(--secondary-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(var(--border-rgb), 0.1);
+
+            .leaderboardHeader,
+            .leaderboardItem {
+                display: grid;
+                grid-template-columns: 60px 1fr 120px 100px;
+                align-items: center;
+                padding: 1rem 1.5rem;
+                gap: 1rem;
+
+                &.leaderboardHeader {
+                    background: rgba(var(--border-rgb), 0.05);
+                    font-weight: 700;
+                    font-size: 0.85rem;
+                    text-transform: uppercase;
+                    color: var(--secondary-text);
+                    letter-spacing: 0.5px;
+                }
+            }
+
+            .leaderboardItem {
+                border-bottom: 1px solid rgba(var(--border-rgb), 0.05);
+                transition: background 0.2s;
+                opacity: 0;
+
+                &.visible {
+                    animation: fadeInUp 0.4s forwards;
+                    animation-delay: var(--delay);
+                }
+
+                &:hover {
+                    background: rgba(var(--primary-color-rgb), 0.02);
+                }
+
+                &.currentUser {
+                    background: rgba(var(--primary-color-rgb), 0.08);
+                    border-left: 4px solid var(--primary-color);
+                }
+
+                .rankNumber {
+                    font-weight: bold;
+                    font-size: 1.1rem;
+                    color: var(--secondary-text);
+                    text-align: center;
+                    display: block;
+                }
+
+                .userInfo {
+                    display: flex;
+                    align-items: center;
+                    gap: 12px;
+
+                    .avatar {
+                        width: 36px;
+                        height: 36px;
+                        border-radius: 50%;
+                        background-size: cover;
+                        background-color: var(--border);
+                        flex-shrink: 0;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        font-size: 0.8rem;
+                        font-weight: bold;
+                    }
+
+                    .username {
+                        font-weight: 600;
+                        color: var(--primary-text);
+                    }
+                }
+
+                .userRank {
+                    font-size: 0.8rem;
+                    padding: 4px 10px;
+                    background: rgba(var(--border-rgb), 0.1);
+                    border-radius: 12px;
+                    text-align: center;
+                    color: var(--secondary-text);
+                }
+
+                .points {
+                    text-align: right;
+                    font-weight: 700;
+                    color: var(--primary-color);
+                }
+            }
+
+            .loadingContainer {
+                padding: 3rem;
+                text-align: center;
+                color: var(--secondary-text);
+
+                .spinner {
+                    width: 30px;
+                    height: 30px;
+                    border: 3px solid rgba(var(--primary-color-rgb), 0.3);
+                    border-top-color: var(--primary-color);
+                    border-radius: 50%;
+                    animation: spin 1s infinite linear;
+                    margin: 0 auto 1rem;
+                }
+            }
+
+            .leaderboardFooter {
+                padding: 1.5rem;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                background: rgba(var(--border-rgb), 0.02);
+
+                .reloadButton {
+                    background: none;
+                    border: 1px solid var(--border);
+                    padding: 0.5rem 1rem;
+                    border-radius: 20px;
+                    color: var(--secondary-text);
+                    cursor: pointer;
+                    display: flex;
+                    align-items: center;
+                    gap: 0.5rem;
+                    font-size: 0.9rem;
+
+                    &:hover {
+                        border-color: var(--primary-text);
+                        color: var(--primary-text);
+                    }
+
+                    .spinning {
+                        animation: spin 1s infinite linear;
+                    }
+                }
+            }
+        }
+    }
+
+    // --- Tailwind Breakpoint Mapping ---
+
+    @media (max-width: 1024px) {
+        .container {
+            padding: 0 2rem;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .leaderboardContainer {
+            .topThreeContainer {
+                gap: 0.5rem;
+
+                .topLeaderboardItem {
+                    width: 100px;
+                }
+            }
+
+            .leaderboardContent {
+
+                .leaderboardHeader,
+                .leaderboardItem {
+                    grid-template-columns: 50px 1fr 90px;
+                    gap: 0.8rem;
+                    padding: 1rem;
+
+                    >*:nth-child(3) {
+                        display: none;
+                    }
+
+                    .points {
+                        grid-column: 3;
+                    }
+                }
+            }
+        }
+    }
+
+    @media (max-width: 640px) {
+        padding: 3rem 0;
+
+        .leaderboardContainer {
+            margin-top: 2rem;
+
+            .topThreeContainer {
+                flex-direction: column;
+                align-items: center;
+                gap: 1.5rem;
+                min-height: auto;
+
+                .topLeaderboardItem {
+                    width: 100%;
+                    display: flex;
+                    align-items: center;
+                    justify-content: flex-start;
+                    gap: 1rem;
+                    background: var(--secondary-bg);
+                    padding: 0.8rem 1rem;
+                    border-radius: 12px;
+                    border: 1px solid rgba(var(--border-rgb), 0.1);
+
+                    &.firstPlace,
+                    &.secondPlace,
+                    &.thirdPlace {
+                        order: unset;
+                        transform: none;
+
+                        .avatarContainer {
+                            width: 50px;
+                            height: 50px;
+                            margin: 0;
+                        }
+
+                        // Reset size on mobile list view
+                    }
+
+                    .avatarContainer {
+                        margin: 0;
+                        width: 50px;
+                        height: 50px;
+                    }
+
+                    .topAvatar {
+                        width: 100%;
+                        height: 100%;
+                        border-width: 2px;
+                    }
+
+                    .crown {
+                        display: none;
+                    }
+
+                    // On mobile list view, we usually want the number next to avatar or inside,
+                    // but since the request was specific to the icon:
+                    .topRankNumber {
+                        width: 20px;
+                        height: 20px;
+                        font-size: 0.7rem;
+                        bottom: -5px;
+                        border: 1px solid var(--secondary-bg);
+                    }
+
+                    .topUsername,
+                    .topRank,
+                    .topPoints {
+                        text-align: left;
+                    }
+
+                    .topPoints::before {
+                        content: 'Points: ';
+                        color: var(--secondary-text);
+                        font-weight: normal;
+                        margin-right: 4px;
+                    }
+                }
+            }
+
+            .leaderboardContent {
+                .leaderboardHeader {
+                    display: none;
+                }
+
+                .leaderboardItem {
+                    grid-template-columns: 40px 1fr auto;
+                    padding: 1rem;
+                    gap: 0.8rem;
+
+                    .rankNumber {
+                        font-size: 1rem;
+                        opacity: 0.7;
+                    }
+
+                    .userInfo {
+                        .avatar {
+                            width: 32px;
+                            height: 32px;
+                        }
+
+                        .username {
+                            font-size: 0.95rem;
+                        }
+                    }
+
+                    .points {
+                        font-size: 0.9rem;
+                    }
+                }
+
+                .leaderboardFooter {
+                    flex-direction: column;
+                    gap: 1rem;
+
+                    .reloadButton,
+                    a {
+                        width: 100%;
+                        justify-content: center;
+                    }
+                }
+            }
+        }
+    }
+}

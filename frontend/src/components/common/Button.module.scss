@@ -1,0 +1,302 @@
+@use "../../styles/theme.scss" as *;
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: inherit;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+// Sizes
+.size-sm { height: 32px; padding: 0 12px; font-size: 0.9rem; }
+.size-md { height: 40px; padding: 0 16px; font-size: 1rem; }
+.size-lg { height: 48px; padding: 0 20px; font-size: 1.05rem; }
+
+// Shine hover effect
+.shineEffect {
+    &::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -75%;
+        width: 50%;
+        height: 100%;
+        background: linear-gradient(to right, 
+            rgba(255, 255, 255, 0) 0%, 
+            rgba(255, 255, 255, 0.3) 50%, 
+            rgba(255, 255, 255, 0) 100%);
+        transform: skewX(-25deg);
+        transition: all 0.75s;
+    }
+
+    &:hover::before {
+        left: 125%;
+        transition: all 0.75s;
+    }
+}
+
+// Button variants - all color schemes from theme
+.button-primary {
+    background: var(--primary-color);
+    color: #fff;
+    
+    &:hover {
+        background: var(--primary-dark);
+        transform: translateY(-2px);
+    }
+}
+
+.button-secondary {
+    background: var(--secondary-color);
+    color: #fff;
+    
+    &:hover {
+        background: var(--secondary-dark);
+        transform: translateY(-2px);
+    }
+}
+
+.button-success {
+    background: var(--success-color);
+    color: #fff;
+    
+    &:hover {
+        background: var(--success-dark);
+        transform: translateY(-2px);
+    }
+}
+
+.button-warning {
+    background: var(--warning-color);
+    color: #fff;
+    
+    &:hover {
+        background: var(--warning-dark);
+        transform: translateY(-2px);
+    }
+}
+
+.button-error {
+    background: var(--error-color);
+    color: #fff;
+    
+    &:hover {
+        background: var(--error-dark);
+        transform: translateY(-2px);
+    }
+}
+
+.button-info {
+    background: var(--info-color);
+    color: #fff;
+    
+    &:hover {
+        background: var(--info-dark);
+        transform: translateY(-2px);
+    }
+}
+
+.button-neutral {
+    background: var(--neutral-color);
+    color: #fff;
+    
+    &:hover {
+        background: var(--neutral-dark);
+        transform: translateY(-2px);
+    }
+}
+
+// Outline variants for all colors
+.button-outline {
+    background: transparent;
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+    
+    &:hover {
+        background: var(--primary-light);
+        transform: translateY(-2px);
+    }
+}
+
+.button-outline-secondary {
+    background: transparent;
+    border: 2px solid var(--secondary-color);
+    color: var(--secondary-color);
+    
+    &:hover {
+        background: var(--secondary-outline);
+        transform: translateY(-2px);
+    }
+}
+
+.button-outline-success {
+    background: transparent;
+    border: 2px solid var(--success-color);
+    color: var(--success-color);
+    
+    &:hover {
+        background: var(--success-outline);
+        transform: translateY(-2px);
+    }
+}
+
+.button-outline-warning {
+    background: transparent;
+    border: 2px solid var(--warning-color);
+    color: var(--warning-color);
+    
+    &:hover {
+        background: var(--warning-outline);
+        transform: translateY(-2px);
+    }
+}
+
+.button-outline-error {
+    background: transparent;
+    border: 2px solid var(--error-color);
+    color: var(--error-color);
+    
+    &:hover {
+        background: var(--error-outline);
+        transform: translateY(-2px);
+    }
+}
+
+.button-outline-info {
+    background: transparent;
+    border: 2px solid var(--info-color);
+    color: var(--info-color);
+    
+    &:hover {
+        background: var(--info-outline);
+        transform: translateY(-2px);
+    }
+}
+
+.button-outline-neutral {
+    background: transparent;
+    border: 2px solid var(--neutral-color);
+    color: var(--neutral-color);
+    
+    &:hover {
+        background: var(--neutral-outline);
+        transform: translateY(-2px);
+    }
+}
+
+// Text variants for all colors
+.button-text {
+    background: transparent;
+    color: var(--primary-color);
+    
+    &:hover {
+        background: var(--primary-light);
+    }
+}
+
+.button-text-secondary {
+    background: transparent;
+    color: var(--secondary-color);
+    
+    &:hover {
+        background: var(--secondary-outline);
+    }
+}
+
+.button-text-success {
+    background: transparent;
+    color: var(--success-color);
+    
+    &:hover {
+        background: var(--success-outline);
+    }
+}
+
+.button-text-warning {
+    background: transparent;
+    color: var(--warning-color);
+    
+    &:hover {
+        background: var(--warning-outline);
+    }
+}
+
+.button-text-error {
+    background: transparent;
+    color: var(--error-color);
+    
+    &:hover {
+        background: var(--error-outline);
+    }
+}
+
+.button-text-info {
+    background: transparent;
+    color: var(--info-color);
+    
+    &:hover {
+        background: var(--info-outline);
+    }
+}
+
+.button-text-neutral {
+    background: transparent;
+    color: var(--neutral-color);
+    
+    &:hover {
+        background: var(--neutral-outline);
+    }
+}
+
+// Utility classes
+.fullWidth {
+    width: 100%;
+}
+
+.disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+// Focus states for accessibility
+.button:focus {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+// Loading state
+.loading {
+    position: relative;
+    color: transparent;
+    
+    &::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 16px;
+        height: 16px;
+        margin: -8px 0 0 -8px;
+        border: 2px solid transparent;
+        border-top: 2px solid currentColor;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+    }
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+

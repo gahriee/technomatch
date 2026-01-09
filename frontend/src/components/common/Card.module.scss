@@ -1,0 +1,187 @@
+@use "../../styles/theme.scss" as *;
+
+.card {
+  background: var(--secondary-bg);
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+  flex: 1;
+  min-width: 200px;
+  border: 1px solid var(--border);
+  transition: all 0.3s ease;
+  
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: rgba(0, 0, 0, 0.3) 0px 6px 16px;
+  }
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  font-size: 16px;
+
+  svg {
+    font-size: 24px;
+    color: var(--primary-color);
+  }
+}
+
+.title {
+  font-weight: bold;
+  color: var(--text);
+  margin: 0;
+  font-size: 16px;
+}
+
+.value {
+  font-size: 24px;
+  font-weight: bold;
+  color: var(--primary-color);
+  text-align: center;
+  margin-bottom: 20px;
+  margin-top: 0;
+}
+
+.description {
+  font-size: 12px;
+  font-weight: bold;
+  color: var(--secondary-text);
+  text-align: center;
+  display: block;
+}
+
+.spinnerContainer {
+  background: var(--secondary-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+}
+
+.spinner {
+  width: 30px;
+  height: 30px;
+  border: 3px solid var(--border);
+  border-top: 3px solid var(--primary-color);
+  margin-bottom: 10px;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+// Variants
+.variant-primary {
+  border-color: var(--primary-color);
+  
+  .icon {
+    color: var(--primary-color) !important;
+  }
+  
+  .value {
+    color: var(--primary-color);
+  }
+}
+
+.variant-success {
+  border-color: var(--success-color);
+  
+  .icon {
+    color: var(--success-color) !important;
+  }
+  
+  .value {
+    color: var(--success-color);
+  }
+}
+
+.variant-warning {
+  border-color: var(--warning-color);
+  
+  .icon {
+    color: var(--warning-color) !important;
+  }
+  
+  .value {
+    color: var(--warning-color);
+  }
+}
+
+.variant-error {
+  border-color: var(--error-color);
+  
+  .icon {
+    color: var(--error-color) !important;
+  }
+  
+  .value {
+    color: var(--error-color);
+  }
+}
+
+.variant-info {
+  border-color: var(--info-color);
+  
+  .icon {
+    color: var(--info-color) !important;
+  }
+  
+  .value {
+    color: var(--info-color);
+  }
+}
+
+// Sizes
+.size-sm {
+  padding: 16px;
+  min-width: 160px;
+  max-width: 240px;
+  
+  .title {
+    font-size: 14px;
+  }
+  
+  .value {
+    font-size: 20px;
+  }
+  
+  .description {
+    font-size: 11px;
+  }
+  
+  .icon {
+    font-size: 20px !important;
+  }
+}
+
+.size-lg {
+  padding: 24px;
+  min-width: 240px;
+  max-width: 360px;
+  
+  .title {
+    font-size: 18px;
+  }
+  
+  .value {
+    font-size: 28px;
+  }
+  
+  .description {
+    font-size: 13px;
+  }
+  
+  .icon {
+    font-size: 28px !important;
+  }
+}

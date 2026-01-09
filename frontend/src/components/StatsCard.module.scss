@@ -1,0 +1,36 @@
+  @use "../styles/theme.scss" as *;
+
+.statsCard {
+  background-color: var(--primary-bg);
+  border-radius: 0.75rem;
+  padding: 1.25rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  height: 160px; /* fixed height for consistent rows */
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.08);
+  }
+}
+
+.cardHeader { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; padding-bottom: 0.25rem; border-bottom: 1px dashed var(--border); }
+.cardTitle { font-size: 0.95rem; font-weight: 700; color: var(--secondary-text); margin: 0; letter-spacing: .2px; }
+.cardIcon { color: var(--primary-color); font-size: 1.25rem; display: flex; align-items: center; justify-content: flex-end; }
+
+.cardBody { padding-top: 0.5rem; line-height: 1.35; display: flex; flex-direction: column; justify-content: center; flex: 1; }
+.statValue { font-size: 2rem; font-weight: 800; color: var(--text); display: flex; align-items: center; margin-bottom: 0.5rem; }
+
+.statTrend { display: inline-flex; align-items: center; font-size: 0.85rem; margin-left: 0.75rem; padding: 0.25rem 0.5rem; border-radius: 0.5rem; font-weight: 600;
+  svg { margin-right: 0.25rem; }
+}
+
+.trendUp { color: var(--success-color); background-color: rgba(var(--success-color-rgb, 56, 161, 105), 0.1); }
+.trendDown { color: var(--error-color); background-color: rgba(var(--error-color-rgb, 229, 62, 62), 0.1); }
+.trendNone { color: var(--secondary-text); background-color: rgba(0, 0, 0, 0.05); }
+
+.cardSubtext { font-size: 0.9rem; color: var(--secondary-text); margin: 0; } 

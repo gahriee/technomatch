@@ -1,0 +1,58 @@
+@use "../../../styles/theme.scss" as *;
+
+.grid { 
+  display: grid; 
+  grid-template-columns: repeat(auto-fill, minmax(400px, 1fr)); 
+  gap: 16px; 
+
+  @media (max-width: 768px) {
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 12px;
+  }
+
+  @media (max-width: 480px) {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}
+
+.competitionCard {
+  position: relative;
+  transition: transform 0.2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem;
+  text-align: center;
+  min-height: 200px;
+  color: var(--secondary-text);
+  background: var(--secondary-bg);
+  border-radius: 12px;
+  border: 1px dashed var(--border);
+  
+  @media (max-width: 768px) {
+    padding: 2rem 1rem;
+    min-height: 150px;
+  }
+
+  .emptyStateIcon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    opacity: 0.5;
+    color: var(--primary-color);
+  }
+  
+  p {
+    font-size: 0.875rem;
+    max-width: 400px;
+    line-height: 1.5;
+  }
+}

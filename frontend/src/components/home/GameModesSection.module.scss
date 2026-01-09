@@ -1,0 +1,266 @@
+@use "../../styles/theme.scss" as *;
+
+// --- Animations ---
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes glowPulse {
+
+    0%,
+    100% {
+        opacity: 0.4;
+        transform: scale(0.8);
+    }
+
+    50% {
+        opacity: 0.6;
+        transform: scale(1);
+    }
+}
+
+// --- Layouts ---
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    position: relative;
+    z-index: 2;
+}
+
+.sectionTitle {
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    text-align: center;
+    margin-bottom: 1.5rem;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.2;
+    opacity: 0;
+
+    span {
+        color: var(--primary-color);
+        position: relative;
+        display: inline-block;
+
+        &::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--primary-color);
+            border-radius: 2px;
+            opacity: 0.6;
+        }
+    }
+
+    &.animateIn {
+        animation: fadeInUp 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    }
+}
+
+.sectionDescription {
+    text-align: center;
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    color: var(--secondary-text);
+    max-width: 700px;
+    margin: 0 auto 4rem;
+    line-height: 1.6;
+    padding: 0 1rem;
+}
+
+.sectionDecoration {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+
+    .glowOrb {
+        position: absolute;
+        width: clamp(200px, 40vw, 500px);
+        height: clamp(200px, 40vw, 500px);
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(var(--primary-color-rgb), 0.15), transparent 70%);
+        filter: blur(40px);
+        animation: glowPulse 8s ease-in-out infinite;
+    }
+}
+
+.features {
+    padding: 6rem 0;
+    background: var(--bg);
+    position: relative;
+    width: 100%;
+
+    .featuresGrid {
+        display: grid;
+        // Auto-fit is great, but we set minmax to 300px for robust cards
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2.5rem;
+        width: 100%;
+        opacity: 0;
+        margin-top: 2rem;
+
+        &.contentVisible {
+            opacity: 1;
+            transition: opacity 0.5s ease;
+        }
+
+        .featureWrapper {
+            opacity: 0;
+            display: flex; // Ensures wrapper stretches in grid
+
+            &.featureVisible {
+                animation: fadeInUp 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+                animation-delay: var(--animation-delay);
+            }
+
+            .feature {
+                background: var(--secondary-bg);
+                border-radius: 20px;
+                overflow: hidden;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+                transition: transform 0.3s ease, box-shadow 0.3s ease;
+                border: 1px solid rgba(var(--border-rgb), 0.1);
+                width: 100%;
+                display: flex;
+                flex-direction: column;
+                height: 100%; // Equal height cards
+
+                &:hover {
+                    transform: translateY(-8px);
+                    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+                    border-color: rgba(var(--primary-color-rgb), 0.3);
+
+                    .feature-icon {
+                        transform: scale(1.05);
+
+                        svg {
+                            color: var(--primary-dark);
+                        }
+                    }
+                }
+
+                &-icon {
+                    height: 180px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    background: linear-gradient(135deg, rgba(var(--primary-color-rgb), 0.08), rgba(var(--secondary-color-rgb), 0.08));
+                    color: var(--primary-color);
+                    font-size: 3.5rem;
+                    transition: all 0.3s ease;
+                }
+
+                &-content {
+                    padding: 2rem;
+                    flex: 1;
+                    display: flex;
+                    flex-direction: column;
+
+                    h3 {
+                        font-size: 1.5rem;
+                        margin-bottom: 1rem;
+                        color: var(--primary-text);
+                        font-weight: 700;
+                    }
+
+                    .feature-description {
+                        color: var(--secondary-text);
+                        font-size: 0.95rem;
+                        line-height: 1.6;
+
+                        ul {
+                            margin-top: 1rem;
+                            padding-left: 0;
+                            list-style: none;
+
+                            li {
+                                position: relative;
+                                padding-left: 1.5rem;
+                                margin-bottom: 0.5rem;
+
+                                &::before {
+                                    content: '•';
+                                    color: var(--primary-color);
+                                    position: absolute;
+                                    left: 0;
+                                    font-weight: bold;
+                                    font-size: 1.2rem;
+                                    line-height: 1;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    // --- Tailwind Breakpoint Mapping ---
+
+    // LG (max-width: 1024px)
+    @media (max-width: 1024px) {
+        padding: 4rem 0;
+
+        .container {
+            padding: 0 2rem;
+        }
+
+        .featuresGrid {
+            gap: 1.5rem;
+        }
+    }
+
+    // MD (max-width: 768px)
+    @media (max-width: 768px) {
+        .sectionTitle {
+            font-size: 2.5rem;
+        }
+
+        .featuresGrid {
+            // Allows 1 column if cards get squeezed, or 2 if they fit
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        }
+
+        .feature-icon {
+            height: 150px !important; // Slightly shorter icon area
+        }
+    }
+
+    // SM (max-width: 640px) - Mobile
+    @media (max-width: 640px) {
+        padding: 3rem 0;
+
+        .container {
+            padding: 0 1.25rem;
+        }
+
+        .sectionDescription {
+            font-size: 1rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .featuresGrid {
+            grid-template-columns: 1fr; // Force single column on mobile
+            gap: 2rem;
+        }
+
+        .feature-content {
+            padding: 1.5rem !important;
+        }
+    }
+}

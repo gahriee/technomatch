@@ -1,0 +1,459 @@
+@use "../styles/theme.scss" as *;
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--secondary-bg);
+  padding: 12px 24px;
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+  backdrop-filter: saturate(180%) blur(8px);
+  min-height: 64px;
+}
+.leftSection { 
+  display: flex; 
+  align-items: center; 
+  gap: 20px; 
+  flex: 2; 
+}
+
+.rightSection { 
+  display: flex; 
+  align-items: center; 
+  gap: 15px; 
+  justify-content: flex-end; 
+  flex: 1; 
+  position: relative; 
+}
+
+.logoWrapper { 
+  display: flex; 
+  align-items: center; 
+  cursor: pointer; 
+}
+
+.logoText { 
+  font-size: 1.5rem; 
+  font-weight: 800; 
+  color: var(--text); 
+}
+
+.logoAccent { 
+  font-size: 1.5rem; 
+  font-weight: 800; 
+  color: var(--primary-color); 
+  margin-left: 2px; 
+  position: relative; 
+}
+
+.nav ul { 
+  display: flex; 
+  list-style: none; 
+  gap: 10px; 
+  margin: 0; 
+  padding: 0; 
+}
+
+.navItem { 
+  padding: 10px 16px; 
+  border-radius: 12px; 
+  color: var(--text); 
+  cursor: pointer; 
+  transition: all .2s ease; 
+  font-weight: 600; 
+  letter-spacing: .2px; 
+}
+
+.navItem:hover { 
+  color: var(--primary-color); 
+  background: rgba(var(--primary-color-rgb), .08); 
+  box-shadow: 0 2px 10px rgba(var(--primary-color-rgb), .12); 
+}
+.iconSection { 
+  display: flex; 
+  gap: 10px; 
+}
+
+.iconContainer { 
+  display: flex; 
+  align-items: center; 
+  justify-content: center; 
+}
+
+.iconWrapper { 
+  width: 40px; 
+  height: 40px; 
+  border-radius: 12px; 
+  background: var(--primary-bg); 
+  display: flex; 
+  align-items: center; 
+  justify-content: center; 
+  color: var(--text); 
+  transition: all .2s ease; 
+  position: relative; 
+  border: 1px solid var(--border); 
+  cursor: pointer;
+}
+
+.iconWrapper:hover { 
+  background: rgba(var(--primary-color-rgb), .08); 
+  color: var(--primary-color); 
+  transform: translateY(-2px); 
+  box-shadow: 0 8px 16px rgba(var(--primary-color-rgb), .15); 
+}
+
+.userBox { 
+  position: relative; 
+}
+
+.userInfo { 
+  display: flex; 
+  align-items: center; 
+  gap: 12px; 
+  padding: 6px 12px; 
+  border-radius: 16px; 
+  border: 1px solid var(--border); 
+  cursor: pointer; 
+  background: var(--primary-bg); 
+  transition: all .2s ease; 
+}
+
+.userInfo:hover { 
+  background: rgba(var(--primary-color-rgb), .06); 
+  border-color: var(--primary-color); 
+  box-shadow: 0 8px 18px rgba(var(--primary-color-rgb), .12); 
+}
+
+.avatar { 
+  width: 32px; 
+  height: 32px; 
+  border-radius: 50%; 
+  color: var(--primary-color); 
+  font-size: 32px; 
+}
+
+.avatarContainer { 
+  width: 32px; 
+  height: 32px; 
+  border-radius: 50%; 
+  overflow: hidden; 
+  display: flex; 
+  align-items: center; 
+  justify-content: center; 
+  background: var(--primary-bg); 
+}
+
+.avatarImg { 
+  width: 32px; 
+  height: 32px; 
+  border-radius: 50%; 
+  object-fit: cover; 
+  display: block; 
+  border: 1px solid var(--border); 
+}
+
+.nameWrapper { 
+  display: flex; 
+  flex-direction: column; 
+}
+
+.name { 
+  font-size: 14px; 
+  font-weight: 600; 
+  color: var(--text); 
+}
+
+.role { 
+  font-size: 12px; 
+  color: var(--secondary-text); 
+  text-transform: capitalize; 
+}
+
+.arrow { 
+  color: var(--text); 
+  font-size: 16px; 
+}
+
+.dropdown { 
+  position: absolute; 
+  top: calc(100% + 10px); 
+  right: 0; 
+  width: 200px; 
+  background: var(--secondary-bg); 
+  border: 1px solid var(--border); 
+  border-radius: 12px; 
+  box-shadow: 0 16px 30px rgba(0,0,0,.18); 
+  overflow: hidden; 
+  z-index: 1000; 
+}
+
+.dropdown:before { 
+  content: ""; 
+  position: absolute; 
+  top: 0; 
+  left: 0; 
+  right: 0; 
+  height: 3px; 
+  background: var(--primary-gradient); 
+}
+
+.dropdown ul { 
+  list-style: none; 
+  margin: 0; 
+  padding: 8px 0; 
+}
+
+.dropdown li { 
+  display: flex; 
+  align-items: center; 
+  gap: 10px; 
+  padding: 12px 20px; 
+  color: var(--text); 
+  cursor: pointer; 
+}
+
+.dropdown li:hover { 
+  background: rgba(var(--primary-color-rgb), .08); 
+}
+
+.logoutItem { 
+  color: var(--error-color); 
+  border-top: 1px solid var(--border); 
+  margin-top: 5px; 
+  padding-top: 12px; 
+}
+
+.logoutItem .dropdownIcon { 
+  color: var(--error-color); 
+}
+
+.rankContainer { 
+  display: flex; 
+  align-items: center; 
+}
+
+.rankBadge { 
+  display: flex; 
+  align-items: center; 
+  gap: 8px; 
+  padding: 6px 12px; 
+  border-radius: 16px; 
+  color: #fff; 
+  font-size: 12px; 
+  font-weight: 800; 
+  box-shadow: 0 6px 14px rgba(0,0,0,.12); 
+  letter-spacing: .3px; 
+}
+
+.rankIcon { 
+  font-size: 12px; 
+}
+
+// Mobile Navigation Toggle
+.mobileMenuToggle {
+  display: none;
+  padding: 8px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: var(--text);
+  font-size: 18px;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  
+  &:hover {
+    background: rgba(var(--primary-color-rgb), .08);
+    color: var(--primary-color);
+  }
+  
+  &:active {
+    background: rgba(var(--primary-color-rgb), .15);
+  }
+}
+
+.mobileNav {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: var(--secondary-bg);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+  z-index: 1000;
+  
+  ul {
+    flex-direction: column;
+    gap: 0;
+    padding: 16px;
+  }
+  
+  .navItem {
+    padding: 16px 12px;
+    border-radius: 8px;
+    margin-bottom: 4px;
+  }
+}
+
+// Responsive Breakpoints
+@media (max-width: 768px) {
+  .topbar {
+    padding: 8px 16px;
+    min-height: 56px;
+  }
+  
+  .leftSection {
+    gap: 12px;
+  }
+  
+  .nav {
+    display: none;
+  }
+  
+  .mobileMenuToggle {
+    display: flex;
+  }
+  
+  .mobileNav {
+    display: block;
+  }
+  
+  .logoText,
+  .logoAccent {
+    font-size: 1.25rem;
+  }
+  
+  .rightSection {
+    gap: 8px;
+  }
+  
+  .iconWrapper {
+    width: 36px;
+    height: 36px;
+  }
+  
+  .userInfo {
+    gap: 8px;
+    padding: 4px 8px;
+  }
+  
+  .nameWrapper {
+    display: none;
+  }
+  
+  .avatar,
+  .avatarContainer,
+  .avatarImg {
+    width: 28px;
+    height: 28px;
+  }
+  
+  .dropdown {
+    width: 180px;
+    right: -10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .topbar {
+    padding: 6px 12px;
+    min-height: 52px;
+  }
+  
+  .leftSection {
+    gap: 8px;
+  }
+  
+  .logoText,
+  .logoAccent {
+    font-size: 1.1rem;
+  }
+  
+  .rightSection {
+    gap: 6px;
+  }
+  
+  .iconWrapper {
+    width: 32px;
+    height: 32px;
+  }
+  
+  .userInfo {
+    padding: 3px 6px;
+  }
+  
+  .avatar,
+  .avatarContainer,
+  .avatarImg {
+    width: 24px;
+    height: 24px;
+  }
+  
+  .dropdown {
+    width: 160px;
+    right: -15px;
+  }
+  
+  .mobileNav {
+    .navItem {
+      padding: 12px 8px;
+      font-size: 14px;
+    }
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .topbar {
+    padding: 10px 20px;
+  }
+  
+  .leftSection {
+    gap: 16px;
+  }
+  
+  .nav ul {
+    gap: 8px;
+  }
+  
+  .navItem {
+    padding: 8px 14px;
+    font-size: 14px;
+  }
+  
+  .rightSection {
+    gap: 12px;
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .navItem:hover,
+  .iconWrapper:hover,
+  .userInfo:hover {
+    transform: none;
+    box-shadow: none;
+  }
+  
+  .navItem:active,
+  .iconWrapper:active,
+  .userInfo:active {
+    background: rgba(var(--primary-color-rgb), .1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navItem,
+  .iconWrapper,
+  .userInfo,
+  .mobileMenuToggle span {
+    transition: none;
+  }
+  
+  .iconWrapper:hover {
+    transform: none;
+  }
+}
+

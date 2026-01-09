@@ -1,0 +1,255 @@
+@use "../../styles/theme.scss" as *;
+
+// --- Animations ---
+@keyframes scrollIndicate {
+    0% {
+        transform: translate(-50%, 0);
+    }
+
+    50% {
+        transform: translate(-50%, 10px);
+    }
+
+    100% {
+        transform: translate(-50%, 0);
+    }
+}
+
+@keyframes floatParticle {
+
+    0%,
+    100% {
+        transform: translate(0, 0);
+        opacity: var(--particle-opacity);
+    }
+
+    50% {
+        transform: translate(calc(var(--direction-factor) * 30px), -50px);
+        opacity: calc(var(--particle-opacity) / 2);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero {
+    min-height: 100vh;
+    padding-top: 80px; // Account for fixed navbar
+    background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(20, 0, 0, 0.85)), url("../../assets/images/trophy.svg");
+    background-position: center;
+    background-size: cover;
+    background-attachment: fixed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    width: 100%;
+    overflow-x: hidden;
+
+    &-content {
+        position: relative;
+        z-index: 2;
+        padding: 2rem 1.5rem;
+        text-align: center;
+        width: 100%;
+        max-width: 1200px; // constrain width on large screens
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .heroTitle {
+        font-weight: 900;
+        // Responsive typography using clamp
+        font-size: clamp(2.5rem, 5vw + 1rem, 5.5rem);
+        line-height: 1.1;
+        margin-bottom: 1rem;
+        color: #ffffff;
+        text-shadow: 2px 4px 8px rgba(0, 0, 0, 0.6);
+        opacity: 0;
+        width: 100%;
+
+        &.animateIn {
+            animation: fadeInUp 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+        }
+
+        span {
+            color: var(--primary-color);
+            white-space: nowrap; // Prevent breaking "Champion" if possible
+        }
+    }
+
+    .heroDescription {
+        font-size: clamp(1rem, 2vw, 1.4rem);
+        margin: 1rem auto 2.5rem;
+        max-width: 700px;
+        color: #f0f0f0;
+        line-height: 1.6;
+        opacity: 0;
+
+        &.animateIn {
+            animation: fadeInUp 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+        }
+    }
+
+    .heroButtonGroup {
+        display: flex;
+        gap: 1.5rem;
+        flex-wrap: wrap;
+        justify-content: center;
+        width: 100%;
+        opacity: 0;
+
+        &.animateIn {
+            animation: fadeInUp 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+        }
+    }
+
+
+    .scrollIndicator {
+        position: absolute;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        color: rgba(255, 255, 255, 0.7);
+        pointer-events: none; // Let clicks pass through if overlapping content
+
+        span {
+            width: 24px;
+            height: 40px;
+            border: 2px solid rgba(255, 255, 255, 0.7);
+            border-radius: 12px;
+            margin-bottom: 8px;
+            position: relative;
+
+            &::before {
+                content: '';
+                position: absolute;
+                top: 6px;
+                left: 50%;
+                width: 4px;
+                height: 4px;
+                background: #fff;
+                border-radius: 50%;
+                transform: translateX(-50%);
+                animation: scrollIndicate 2s infinite;
+            }
+        }
+
+        p {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+    }
+
+    .particles {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+
+        .particle {
+            position: absolute;
+            background-color: rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+            animation: floatParticle var(--duration, 15s) ease-in-out infinite;
+        }
+    }
+
+    // --- Tailwind Breakpoint Mapping ---
+
+    // LG (max-width: 1024px)
+    @media (max-width: 1024px) {
+        padding-top: 60px;
+
+        &-content {
+            padding: 2rem;
+        }
+
+        .heroTitle {
+            font-size: 4rem; // Fallback if clamp behaves oddly
+        }
+    }
+
+    // MD (max-width: 768px) - Tablet
+    @media (max-width: 768px) {
+        .heroTitle {
+            font-size: 3.2rem;
+        }
+
+        .heroDescription {
+            font-size: 1.1rem;
+            max-width: 90%;
+        }
+
+        .primaryBtn,
+        .outlineBtn {
+            padding: 1.1rem 2.2rem;
+            font-size: 1.1rem;
+        }
+    }
+
+    // SM (max-width: 640px) - Mobile
+    @media (max-width: 640px) {
+        align-items: center;
+
+        &-content {
+            padding: 1rem;
+            margin-top: -40px; // Pull up slightly on mobile
+        }
+
+        .heroTitle {
+            font-size: 2.5rem;
+            text-shadow: 1px 2px 4px rgba(0, 0, 0, 0.8);
+
+            span {
+                white-space: normal; // Allow wrapping on very small screens
+                display: block; // Put "Champion" on its own line for impact
+            }
+        }
+
+        .heroDescription {
+            font-size: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .heroButtonGroup {
+            flex-direction: column;
+            gap: 1rem;
+            width: 100%;
+            max-width: 320px; // constrain width of buttons
+        }
+
+        .primaryBtn,
+        .outlineBtn {
+            width: 100%; // Full width buttons on mobile
+            padding: 1rem;
+            font-size: 1rem;
+        }
+
+        .scrollIndicator {
+            bottom: 20px;
+
+            p {
+                display: none;
+            }
+
+            // Hide text on small screens, keep arrow
+        }
+    }
+}

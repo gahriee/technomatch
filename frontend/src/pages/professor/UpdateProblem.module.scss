@@ -1,0 +1,395 @@
+@use "../../styles/theme.scss" as *;
+
+.container {
+    padding: 32px;
+    width: 100%;
+    margin: 0 auto;
+    box-sizing: border-box;
+    background: var(--bg);
+    animation: fadeIn 0.3s ease-in-out;
+
+    @media (max-width: 1024px) {
+        padding: 24px;
+    }
+
+    @media (max-width: 768px) {
+        padding: 16px;
+    }
+}
+
+.headerContainer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 16px;
+    
+    h2 {
+        font-size: 28px;
+        font-weight: 700;
+        color: var(--text);
+        position: relative;
+        margin: 0;
+        
+        &:after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 40px;
+            height: 4px;
+            background: var(--primary-gradient);
+            border-radius: 2px;
+        }
+
+        @media (max-width: 768px) {
+            font-size: 24px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        flex-direction: column;
+        align-items: flex-start;
+        width: 100%;
+
+        button {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+}
+
+.formContainer {
+    width: 100%;
+}
+
+.formSection {
+    background: var(--secondary-bg);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    margin-bottom: 24px;
+    overflow: hidden;
+    
+    .sectionHeader {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 20px 24px;
+        border-bottom: 1px solid var(--border);
+        background: var(--primary-bg);
+        
+        svg {
+            color: var(--primary-color);
+            font-size: 18px;
+        }
+        
+        h3 {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text);
+            margin: 0;
+        }
+    }
+    
+    .formContent {
+        padding: 24px;
+
+        @media (max-width: 768px) {
+            padding: 20px;
+        }
+    }
+}
+
+.formRow {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 16px;
+    
+    @media (max-width: 768px) {
+        flex-direction: column;
+        gap: 16px;
+    }
+    
+    > .inputGroup {
+        flex: 1;
+        min-width: 0;
+    }
+}
+
+.inputGroup {
+    margin-bottom: 20px;
+    width: 100%;
+    
+    &:last-child {
+        margin-bottom: 0;
+    }
+}
+
+.label {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.inputHint {
+    font-size: 12px;
+    color: var(--secondary-text);
+    margin-top: 4px;
+}
+
+.errorText {
+    color: var(--error-color);
+    font-size: 13px;
+    margin-top: 6px;
+    margin-bottom: 0;
+    display: block;
+}
+
+.errorBanner {
+    background-color: var(--error-outline);
+    color: var(--error-color);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    
+    p {
+        margin: 0;
+        font-size: 14px;
+    }
+}
+
+.customTagInput {
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--border);
+    background: var(--secondary-bg);
+    border-radius: 8px;
+    overflow: hidden;
+    padding: 0;
+    transition: all 0.2s ease;
+    
+    &:focus-within {
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 2px var(--primary-light-color);
+    }
+    
+    .tagList {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 8px 12px;
+        flex: 1;
+        min-height: 46px;
+        align-items: center;
+    }
+    
+    .tagInputField {
+        background: transparent;
+        border: none;
+        outline: none;
+        padding: 0;
+        flex: 1;
+        min-width: 120px;
+        color: var(--text);
+        font-size: 14px;
+        
+        &::placeholder {
+            color: var(--secondary-text);
+            opacity: 0.7;
+        }
+        
+        &:focus {
+            outline: none;
+            box-shadow: none;
+        }
+    }
+    
+    .addTagBtn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 46px;
+        height: 46px;
+        background-color: var(--bg-light);
+        border: none;
+        border-left: 1px solid var(--border);
+        cursor: pointer;
+        color: var(--primary-color);
+        transition: all 0.2s ease;
+        
+        &:hover:not(:disabled) {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        &:disabled {
+            color: var(--secondary-text);
+            cursor: not-allowed;
+        }
+        
+        svg {
+            font-size: 14px;
+        }
+    }
+}
+
+.tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 8px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 500;
+    color: white;
+    background-image: var(--primary-gradient);
+    transition: all 0.2s ease;
+    
+    &:hover {
+        transform: translateY(-2px);
+    }
+}
+
+.removeTagBtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    font-size: 14px;
+    line-height: 1;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    padding: 0;
+    transition: all 0.2s ease;
+    
+    &:hover {
+        background: rgba(255, 255, 255, 0.3);
+        transform: scale(1.1);
+    }
+}
+
+.formActions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 32px;
+    
+    .submitBtn {
+        min-width: 160px;
+        font-weight: 500;
+        
+        @media (max-width: 768px) {
+            width: 100%;
+            min-width: auto;
+        }
+    }
+}
+
+.loadingContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 70vh;
+    width: 100%;
+    
+    p {
+        margin-top: 16px;
+        font-size: 16px;
+        color: var(--text);
+    }
+}
+
+.loadingOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    backdrop-filter: blur(8px);
+    
+    p {
+        margin-top: 24px;
+        font-size: 18px;
+        font-weight: 600;
+        color: white;
+        text-align: center;
+    }
+}
+
+.testCaseCard {
+    background: var(--bg-light);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+    
+    &:last-child {
+        margin-bottom: 0;
+    }
+}
+
+.testCaseHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    
+    h4 {
+        margin: 0;
+        font-size: 16px;
+        font-weight: 600;
+        color: var(--text);
+    }
+}
+
+.testCaseActions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.testCaseInputs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    
+    @media (max-width: 768px) {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+}
+
+.addTestCaseContainer {
+    display: flex;
+    justify-content: center;
+    margin-top: 24px;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

@@ -1,7 +1,10 @@
 // src/routes/professorRoutes.jsx
 import React from "react";
-import { Dashboard } from "../pages/professor";
+import { CreateCompetition, UpdateCompetition, CompetitionParticipants } from "../pages/professor";
 
 export const professorRoutes = [
-  { path: "/professor-dashboard", element: <Dashboard /> },
+  { path: "/competitions/create", element: <CreateCompetition /> },
+  { path: "/competitions/update/:id", element: <UpdateCompetition /> },
+  { path: "/competitions/:id/participants", element: <CompetitionParticipants /> },
 ];
+  
